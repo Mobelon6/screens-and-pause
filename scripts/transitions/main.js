@@ -942,7 +942,7 @@ async function initializeStartupTransition() {
   overlay.style.opacity = "1";
 
   preparePauseIntegration(state);
-  if (state.pauseLayer) state.pauseInPromise = revealPauseLayerWhenReady(state);
+  if (state.pauseLayer && !state.pauseInPromise) state.pauseInPromise = revealPauseLayerWhenReady(state);
 
   state.fallbackTimer = setTimeout(() => {
     if (pendingTransition?.transactionId === transactionId) {
@@ -1218,7 +1218,7 @@ async function runOutTransition(state) {
     preparePauseIntegration(state);
   }
 
-  if (state.pauseLayer && pendingTransition?.transactionId === state.transactionId) {
+  if (state.pauseLayer && !state.pauseInPromise && pendingTransition?.transactionId === state.transactionId) {
     state.pauseInPromise = revealPauseLayerWhenReady(state);
   }
 }
@@ -1237,6 +1237,9 @@ async function finishLocalInTransition(transactionId, forceImmediate = false) {
 
   try {
     await waitForTransitionStep(state, state.outPromise);
+    // A fast local canvas can finish before the media list has even resolved.
+    // Wait for the local snapshot first, then the entrance it creates.
+    await waitForTransitionStep(state, state.pauseSnapshotPromise);
     await waitForTransitionStep(state, state.pauseInPromise);
 
     if (!pendingTransition || pendingTransition.transactionId !== transactionId) return;
@@ -1834,8 +1837,15 @@ function getPauseLayerReadyPromise(layer) {
 
 async function revealPauseLayerWhenReady(state) {
   if (!state?.pauseLayer) return;
-  try { await (state.pauseReadyPromise ?? getPauseLayerReadyPromise(state.pauseLayer)); } catch (_) {}
-  if (pendingTransition?.transactionId !== state.transactionId || !state.pauseLayer?.isConnected) return;
+  const layer = state.pauseLayer;
+  try {
+    if (await (state.pauseReadyPromise ?? getPauseLayerReadyPromise(layer)) === null) return;
+  } catch (error) {
+    console.warn(MODULE_ID, "Composition preparation failed", error);
+    return;
+  }
+  if (pendingTransition !== state || state.pauseLayer !== layer || !layer.isConnected
+      || state.forceImmediateRequested || state.phase !== "hold" || state.pauseLayerRevealStarted) return;
 
   // From this edge onward the loading composition is an atomic visible lifecycle.
   // Late authoritative data must not swap its DOM out from underneath the entrance.

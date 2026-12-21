@@ -3,7 +3,7 @@ const MEDIA_EXT = /\.(?:apng|avif|gif|jpe?g|png|svg|webp|webm|mp4|m4v|ogv)(?:[?#
 const VIDEO_EXT = /\.(?:webm|mp4|m4v|ogv)(?:[?#].*)?$/i;
 const SOURCE_CACHE_TTL_MS = 300000;
 const sourceCache = new Map();
-const sourceRequestGeneration = new Map();
+
 const preparedInitialPaths = new Map();
 
 export function isFolderSource(path) {
@@ -29,7 +29,6 @@ function cloneResult(result) {
 
 export function clearSourceCache() {
   sourceCache.clear();
-  sourceRequestGeneration.clear();
   preparedInitialPaths.clear();
 }
 
@@ -70,9 +69,6 @@ export async function resolveSource(sourceConfig, { kind = "media", refresh = fa
   const storage = String(sourceConfig?.sourceStorage || "data") || "data";
   const bucket = String(sourceConfig?.sourceBucket || "");
   const FilePicker = foundry.applications.apps.FilePicker;
-  const generation = (sourceRequestGeneration.get(key) ?? 0) + 1;
-  sourceRequestGeneration.set(key, generation);
-
   const promise = Promise.resolve(FilePicker.browse(storage, folder, bucket ? { bucket } : {}))
     .then(result => {
       const regex = kind === "image" ? IMAGE_EXT : (kind === "video" ? VIDEO_EXT : MEDIA_EXT);
@@ -83,17 +79,17 @@ export async function resolveSource(sourceConfig, { kind = "media", refresh = fa
 
       // A forced refresh may overtake an older slow browse. Only the newest
       // request for this exact source is allowed to replace the shared cache.
-      if (sourceRequestGeneration.get(key) === generation) {
+      if (sourceCache.get(key)?.promise === promise) {
         sourceCache.set(key, { at: Date.now(), result: resolved, promise: null });
       }
       return resolved;
     })
     .catch(error => {
-      if (sourceRequestGeneration.get(key) === generation) sourceCache.delete(key);
+      if (sourceCache.get(key)?.promise === promise) sourceCache.delete(key);
       throw error;
     });
 
-  sourceCache.set(key, { at: now, result: null, promise, generation });
+  sourceCache.set(key, { at: now, result: null, promise });
   return cloneResult(await promise);
 }
 

@@ -54,8 +54,8 @@ function waitForStylesheet(link, family) {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
-      // A failed/timed-out wait is not cached forever. The same existing link may
-      // still finish later, and a later caller must be allowed to wait again.
+      link.removeEventListener("load", onLoad);
+      link.removeEventListener("error", onError);
       if (!result) onlinePromises.delete(family);
       resolve(result);
     };
@@ -66,14 +66,16 @@ function waitForStylesheet(link, family) {
       notifyOnlineFontLoaded(family);
       finishInitialWait(true);
     };
-    const onError = () => finishInitialWait(false);
+    const onError = () => {
+      link.remove();
+      finishInitialWait(false);
+    };
 
     link.addEventListener("load", onLoad, { once: true });
     link.addEventListener("error", onError, { once: true });
 
-    // Do not let a blocked font host stall the pause reveal. A late stylesheet
-    // load still runs onLoad above and triggers a targeted text-background refit.
-    timer = setTimeout(() => finishInitialWait(false), 700);
+    // A timed-out stylesheet must not swap the font mid-animation.
+    timer = setTimeout(onError, 12000);
   });
 }
 

@@ -11,9 +11,9 @@ function touch(key, entry) {
   visualCache.delete(key);
   visualCache.set(key, entry);
   while (visualCache.size > MAX_ENTRIES) {
-    const oldestKey = visualCache.keys().next().value;
+    const oldestKey = Array.from(visualCache).find(([, value]) => !value.pending)?.[0];
+    if (oldestKey === undefined) break;
     const oldest = visualCache.get(oldestKey);
-    if (oldest?.pending) break;
     visualCache.delete(oldestKey);
     try {
       if (oldest?.element instanceof HTMLVideoElement) {
@@ -104,20 +104,15 @@ export function preloadVisualSource(src, { kind = "auto" } = {}) {
   }
 
   const entry = { element, promise: null, pending: true, ready: false };
-  entry.promise = Promise.resolve(promise)
-    .then(ok => {
-      entry.pending = false;
-      entry.ready = Boolean(ok);
-      touch(key, entry);
-      return entry.ready;
-    })
-    .catch(() => {
-      entry.pending = false;
-      entry.ready = false;
-      touch(key, entry);
-      return false;
-    });
-  visualCache.set(key, entry);
+  entry.promise = Promise.resolve(promise).catch(() => false).then(ok => {
+    entry.pending = false;
+    entry.ready = Boolean(ok);
+    // A previous load must never repopulate a cleared cache or replace a new load.
+    if (visualCache.get(key) !== entry) return false;
+    if (entry.ready) touch(key, entry);
+    else visualCache.delete(key);
+    return entry.ready;
+  });
   touch(key, entry);
   return entry.promise;
 }

@@ -16,8 +16,6 @@ const BRUSH_FULL_URL = new URL("../../assets/text-label-brush-full.svg", import.
 const BRUSH_SOURCE_WIDTH = 2018;
 const BRUSH_SOURCE_HEIGHT = 188;
 const ASSET_READY_TIMEOUT_MS = 12000;
-const INITIAL_FONT_READY_TIMEOUT_MS = 700;
-const BRUSH_READY_TIMEOUT_MS = 1000;
 
 let brushImagePromise = null;
 
@@ -553,7 +551,7 @@ export function showTransitionComposition({
           text = text ?? "";
         }
       }
-      displayText(root, text, config);
+      displayText(root, text, config, { scheduleFit: false });
     }
     await settleComposition(root, config);
     if (!current() || !isCompositionPreparationCurrent(root, preparationToken)) return null;
@@ -1609,7 +1607,8 @@ function linkShadowPlayback(primary, shadow) {
   const syncTime = (force = false) => {
     if (!Number.isFinite(primary.currentTime) || !Number.isFinite(shadow.currentTime)) return;
     const delta = Math.abs(primary.currentTime - shadow.currentTime);
-    if (!force && delta < 0.08) return;
+    // Even seeking to the same timestamp can invalidate the decoded frame.
+    if (delta === 0 || (!force && delta < 0.08)) return;
     try { shadow.currentTime = primary.currentTime; } catch (_) {}
   };
 
@@ -2122,14 +2121,15 @@ function getBrushImage() {
     };
     image.onload = () => finish(true);
     image.onerror = () => finish(false, new Error(`Alternative Pause could not load brush sprite: ${BRUSH_FULL_URL}`));
-    const timer = setTimeout(() => finish(false), BRUSH_READY_TIMEOUT_MS);
+    const timer = setTimeout(() => finish(false), ASSET_READY_TIMEOUT_MS);
     image.src = BRUSH_FULL_URL;
   });
   // A transient local asset failure must not poison every future Pause forever.
   // Keep the successful decoded sprite cached, but allow a later attempt after a
   // timeout/error while the current reveal continues without the decorative brush.
   brushImagePromise = pending.catch(error => {
-    if (brushImagePromise) brushImagePromise = null;
+    brushImagePromise = null;
+    console.warn("screens-and-pause | Brush unavailable, will retry", error);
     throw error;
   });
   return brushImagePromise;
@@ -2141,13 +2141,10 @@ async function paintBrushCanvas(bg, config, totalWidth, textWidth, height) {
   const serial = (Number(canvas.dataset.renderSerial) || 0) + 1;
   canvas.dataset.renderSerial = String(serial);
 
+  // Do not race the paint against reveal. The shared request has its own
+  // failure deadline and a late response must not paint over a visible layer.
   let image;
-  try {
-    image = await getBrushImage();
-  } catch (error) {
-    console.error(error);
-    return;
-  }
+  try { image = await getBrushImage(); } catch { return; }
   if (canvas.dataset.renderSerial !== String(serial) || !canvas.isConnected) return;
 
   // Render above CSS resolution when possible, but cap backing-store dimensions
@@ -2667,20 +2664,22 @@ async function settleComposition(root, config) {
   const style = font.italic ? "italic" : "normal";
   const sample = main?.textContent || "M";
 
-  // Font hosts and FontFaceSet.load are external/browser services and can stall.
-  // The pause reveal is a real-time UI edge, so give initial font metrics one
-  // bounded window only. A late online stylesheet still triggers the existing
-  // alternativePauseFontLoaded targeted refit without delaying the composition.
+  // Wait for this client's glyphs before measuring. A stalled font host
+  // must still allow a fallback. This does not control animation durations.
+  let timer;
   try {
-    const fontWork = (async () => {
-      await ensureConfiguredFont(font);
-      await document.fonts?.load?.(`${style} ${weight} ${size}px "${family}"`, sample);
-    })();
     await Promise.race([
-      fontWork.catch(() => undefined),
-      wait(INITIAL_FONT_READY_TIMEOUT_MS)
+      (async () => {
+        await ensureConfiguredFont(font);
+        await document.fonts?.load?.(`${style} ${weight} ${size}px "${family}"`, sample);
+      })(),
+      new Promise(resolve => { timer = setTimeout(resolve, ASSET_READY_TIMEOUT_MS); })
     ]);
-  } catch (_) {}
+  } catch (_) {
+    // Browser fallback font.
+  } finally {
+    clearTimeout(timer);
+  }
 
   let previous = -1;
   for (let i = 0; i < 5; i++) {
@@ -2968,14 +2967,17 @@ function waitForMediaReady(media, timeoutMs = ASSET_READY_TIMEOUT_MS) {
         clearTimeout(timer);
         media.removeEventListener("loadeddata", onReady);
         media.removeEventListener("canplay", onReady);
+        media.removeEventListener("seeked", onReady);
         media.removeEventListener("error", onError);
         resolve(Boolean(ok));
       };
-      const onReady = () => finish(media.readyState >= 2);
+      // A shadow seek can temporarily drop readyState during loadeddata.
+      const onReady = () => { if (media.readyState >= 2) finish(true); };
       const onError = () => finish(false);
       const timer = setTimeout(() => finish(media.readyState >= 2), Math.max(0, number(timeoutMs, ASSET_READY_TIMEOUT_MS)));
-      media.addEventListener("loadeddata", onReady, { once: true });
-      media.addEventListener("canplay", onReady, { once: true });
+      media.addEventListener("loadeddata", onReady);
+      media.addEventListener("canplay", onReady);
+      media.addEventListener("seeked", onReady);
       media.addEventListener("error", onError, { once: true });
     });
   }
@@ -3116,7 +3118,6 @@ function waitRuntimeAware(ms, element) {
 }
 function waitForImage(img, timeoutMs = ASSET_READY_TIMEOUT_MS) {
   if (!img) return Promise.resolve(false);
-  if (img.complete) return Promise.resolve(img.naturalWidth > 0);
   return new Promise(resolve => {
     let settled = false;
     const finish = ok => {
@@ -3127,11 +3128,17 @@ function waitForImage(img, timeoutMs = ASSET_READY_TIMEOUT_MS) {
       img.removeEventListener("error", onError);
       resolve(Boolean(ok));
     };
-    const onLoad = () => finish(img.naturalWidth > 0);
+    const onLoad = async () => {
+      if (img.naturalWidth && typeof img.decode === "function") {
+        try { await img.decode(); } catch (_) { /* use browser fallback */ }
+      }
+      finish(img.naturalWidth > 0);
+    };
     const onError = () => finish(false);
     const timer = setTimeout(() => finish(Boolean(img.complete && img.naturalWidth)), Math.max(0, number(timeoutMs, ASSET_READY_TIMEOUT_MS)));
     img.addEventListener("load", onLoad, { once: true });
     img.addEventListener("error", onError, { once: true });
+    if (img.complete) void onLoad();
   });
 }
 function number(value, fallback = 0) { const n = Number(value); return Number.isFinite(n) ? n : fallback; }

@@ -2,7 +2,7 @@
   "id": "screens-and-pause",
   "title": "screens&pause",
   "description": "Integrated pause composition and scene transitions for Foundry VTT v14.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "authors": [
     { "name": "Alternative Pause rebuild" },
     { "name": "Custom module" }
