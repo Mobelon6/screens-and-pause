@@ -1,0 +1,48 @@
+{
+  "id": "screens-and-pause",
+  "title": "screens&pause",
+  "description": "Integrated pause composition and scene transitions for Foundry VTT v14.",
+  "version": "0.1.1",
+  "authors": [
+    { "name": "Alternative Pause rebuild" },
+    { "name": "Custom module" }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.365",
+    "maximum": "14"
+  },
+  "socket": true,
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/pause.css",
+    "styles/transitions.css"
+  ],
+  "relationships": {
+    "conflicts": [
+      {
+        "id": "alternative-pause",
+        "type": "module",
+        "reason": "The Pause subsystem is included in screens&pause."
+      },
+      {
+        "id": "global-scene-transitions",
+        "type": "module",
+        "reason": "The Scene Transitions subsystem is included in screens&pause."
+      },
+      {
+        "id": "pause-text",
+        "type": "module",
+        "reason": "The Pause subsystem replaces the native pause display."
+      },
+      {
+        "id": "animated-pause-webm",
+        "type": "module",
+        "reason": "The Pause subsystem includes animated media."
+      }
+    ]
+  },
+  "readme": "README.md"
+}
