@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 260" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="20%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.74"/>
+      <stop offset="84%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="93%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fadeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="260">
+      <rect x="0" y="0" width="1600" height="260" fill="url(#edgeFade)"/>
+    </mask>
+    <mask id="brushMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="260">
+      <rect x="0" y="0" width="1600" height="260" fill="black"/>
+      <!-- Main pressure body. First/last ~40% visibly taper toward the center line. -->
+      <path fill="white" d="M18 135
+        C 88 119, 160 109, 242 100
+        C 350 88, 486 73, 640 61
+        C 748 54, 852 55, 960 63
+        C 1100 73, 1230 90, 1350 106
+        C 1450 119, 1522 130, 1580 139
+        C 1528 151, 1458 164, 1370 176
+        C 1240 194, 1106 207, 964 214
+        C 846 220, 742 217, 638 210
+        C 484 200, 352 184, 240 169
+        C 156 157, 84 146, 18 135 Z"/>
+
+      <!-- irregular bristle satellites left -->
+      <path fill="white" d="M0 129 C 82 118, 178 113, 306 112 C 244 121, 162 128, 46 136 C 24 137, 8 134, 0 129 Z"/>
+      <path fill="white" d="M44 105 C 146 95, 264 91, 416 92 C 340 101, 232 108, 96 113 C 70 112, 54 109, 44 105 Z"/>
+      <path fill="white" d="M118 163 C 216 166, 326 171, 462 178 C 348 180, 250 176, 146 169 C 132 168, 122 166, 118 163 Z"/>
+      <path fill="white" d="M212 83 C 314 77, 412 74, 524 75 C 442 82, 350 88, 244 91 C 228 90, 218 87, 212 83 Z"/>
+
+      <!-- irregular bristle satellites right -->
+      <path fill="white" d="M1088 90 C 1236 95, 1376 104, 1544 126 C 1438 118, 1320 113, 1160 111 C 1126 108, 1100 101, 1088 90 Z"/>
+      <path fill="white" d="M1168 178 C 1296 168, 1404 158, 1578 142 C 1472 168, 1356 182, 1222 190 C 1198 188, 1178 184, 1168 178 Z"/>
+      <path fill="white" d="M1290 118 C 1390 116, 1480 123, 1600 140 C 1510 139, 1420 140, 1328 146 C 1308 141, 1298 132, 1290 118 Z"/>
+      <path fill="white" d="M1376 164 C 1450 158, 1514 154, 1600 153 C 1540 168, 1476 177, 1396 182 C 1386 178, 1380 172, 1376 164 Z"/>
+
+      <!-- dry-brush cutouts: transparent scratches and pressure breaks -->
+      <path fill="black" d="M40 129 C 160 126, 250 125, 360 128 C 292 133, 190 137, 78 140 C 56 138, 44 135, 40 129 Z"/>
+      <path fill="black" d="M132 113 C 246 108, 376 106, 520 109 C 420 114, 302 119, 168 121 C 150 119, 140 117, 132 113 Z"/>
+      <path fill="black" d="M214 149 C 332 151, 440 155, 568 161 C 460 164, 348 161, 240 156 C 226 154, 218 152, 214 149 Z"/>
+      <path fill="black" d="M372 93 C 468 88, 570 86, 674 89 C 600 96, 520 101, 402 103 C 388 101, 378 98, 372 93 Z"/>
+      <path fill="black" d="M1018 115 C 1122 111, 1238 112, 1370 119 C 1268 122, 1172 127, 1052 130 C 1036 126, 1024 121, 1018 115 Z"/>
+      <path fill="black" d="M1108 149 C 1220 145, 1332 145, 1464 151 C 1360 158, 1256 161, 1142 160 C 1126 158, 1116 154, 1108 149 Z"/>
+      <path fill="black" d="M1260 101 C 1340 99, 1424 102, 1514 110 C 1442 112, 1366 117, 1284 120 C 1274 115, 1266 109, 1260 101 Z"/>
+      <path fill="black" d="M1356 174 C 1426 168, 1490 165, 1568 165 C 1508 176, 1446 182, 1382 185 C 1370 183, 1362 179, 1356 174 Z"/>
+
+      <!-- tiny broken hairs / speckle notches -->
+      <path fill="black" d="M82 102 h112 v7 H82z M126 152 h148 v5 H126z M322 118 h170 v6 H322z M1124 94 h156 v5 h-156z M1228 176 h176 v6 h-176z M1410 133 h124 v5 h-124z"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#fadeMask)">
+    <rect x="0" y="0" width="1600" height="260" fill="#ffffff" mask="url(#brushMask)"/>
+  </g>
+</svg>

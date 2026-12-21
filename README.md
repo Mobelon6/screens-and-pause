@@ -16,7 +16,7 @@
 
 В публичной версии есть девять фонов WebP в `assets/background image/`, видео в `assets/main_media/1.webm` и звуки паузы. Для ранее сохранённого профиля проверьте источник фонов в Configure Pause — `modules/screens-and-pause/assets/background%20image/*`.
 
-Для видео укажите `modules/screens-and-pause/assets/main_media/*`. Если используете подложку надписи в виде мазка кисти, сохраните локальный файл `assets/text-label-brush-full.svg` при обновлении. В публичной версии он отсутствует.
+Для видео укажите `modules/screens-and-pause/assets/main_media/*`. Все шесть SVG-подложек входят в модуль. Для надписи на паузе используется `assets/text-label-brush-full.svg`.
 
 ## Разработка
 
