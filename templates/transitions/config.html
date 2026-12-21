@@ -1,0 +1,67 @@
+<div class="gst-config-layout">
+  <nav class="gst-config-tabs" aria-label="Global Scene Transitions settings tabs">
+    <button type="button" class="active" data-tab-target="transition"><i class="fa-solid fa-film"></i> Transition</button>
+    <button type="button" data-tab-target="playback"><i class="fa-solid fa-users"></i> Playback</button>
+    <button type="button" data-tab-target="alternativePause"><i class="fa-solid fa-pause"></i> Pause</button>
+  </nav>
+
+  <div class="gst-config-panels">
+    <section class="gst-tab-panel active" data-tab-panel="transition">
+      <h2>General</h2>
+      <div class="gst-field gst-check"><label>Enabled</label><input name="enabled" type="checkbox" {{checked settings.enabled}}></div>
+      <div class="gst-field gst-check"><label>Overwrite Scene Transition</label><input name="overwrite" type="checkbox" {{checked settings.overwrite}}></div>
+      <div class="gst-field"><label>Global Transition</label><select name="transitionType">{{selectOptions choices.transitionType selected=settings.transitionType}}</select></div>
+
+      <div data-custom-fade-only>
+        <h2>Fade Through Black</h2>
+        <div class="gst-grid-2">
+          <div class="gst-subsection">
+            <h3>Out</h3>
+            <div class="gst-field"><label>Out Transition</label><select name="outTransition">{{selectOptions choices.fade selected=settings.outTransition}}</select></div>
+            <div class="gst-field"><label>Fade Out Duration</label><div class="gst-inline"><input name="fadeOutDuration" type="number" min="0" max="10" step="0.1" value="{{settings.fadeOutDuration}}" data-dtype="Number"><span>s</span></div></div>
+          </div>
+          <div class="gst-subsection">
+            <h3>In</h3>
+            <div class="gst-field"><label>In Transition</label><select name="inTransition">{{selectOptions choices.fade selected=settings.inTransition}}</select></div>
+            <div class="gst-field"><label>Fade In Duration</label><div class="gst-inline"><input name="fadeInDuration" type="number" min="0" max="10" step="0.1" value="{{settings.fadeInDuration}}" data-dtype="Number"><span>s</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gst-tab-panel" data-tab-panel="playback">
+      <h2>Playback</h2>
+      <div class="gst-field"><label>Play on Switch</label><select name="playOnSwitch">{{selectOptions choices.playback selected=settings.playOnSwitch}}</select></div>
+      <div class="gst-field"><label>Play on Activate</label><select name="playOnActivate">{{selectOptions choices.playback selected=settings.playOnActivate}}</select></div>
+      <div class="gst-field"><label>Hide UI</label><select name="hideUi">{{selectOptions choices.hideUi selected=settings.hideUi}}</select></div>
+    </section>
+
+    <section class="gst-tab-panel" data-tab-panel="alternativePause">
+      <h2>Pause</h2>
+      <p class="hint">Choose which configured Pause layers are transferred to the temporary loading composition during Fade Through Black.</p>
+      <div class="gst-transfer-list">
+        <label><span>Transfer Background</span><input name="transferBackground" type="checkbox" {{checked settings.transferBackground}}></label>
+        <label><span>Transfer Text</span><input name="transferText" type="checkbox" {{checked settings.transferText}}></label>
+        <label><span>Transfer Text Background</span><input name="transferTextBackground" type="checkbox" {{checked settings.transferTextBackground}}></label>
+        <label><span>Transfer Main Media</span><input name="transferMainMedia" type="checkbox" {{checked settings.transferMainMedia}}></label>
+        <label><span>Transfer Background Image</span><input name="transferBackgroundImage" type="checkbox" {{checked settings.transferBackgroundImage}}></label>
+      </div>
+
+      <h2>Composition Animation</h2>
+      <div class="gst-field gst-check"><label>Sync with Pause</label><input name="syncAlternativePauseAnimations" type="checkbox" {{checked settings.syncAlternativePauseAnimations}}></div>
+      <div data-ap-animation-local>
+        <div class="gst-grid-2">
+          <div class="gst-field"><label>Pause Animation</label><select name="pauseCompositionAnimation">{{selectOptions choices.pauseAnimation selected=settings.pauseCompositionAnimation}}</select></div>
+          <div class="gst-field"><label>Pause Duration</label><div class="gst-inline"><input name="pauseCompositionDuration" type="number" min="0" max="10" step="0.1" value="{{settings.pauseCompositionDuration}}" data-dtype="Number"><span>s</span></div></div>
+          <div class="gst-field"><label>Unpause Animation</label><select name="unpauseCompositionAnimation">{{selectOptions choices.unpauseAnimation selected=settings.unpauseCompositionAnimation}}</select></div>
+          <div class="gst-field"><label>Unpause Duration</label><div class="gst-inline"><input name="unpauseCompositionDuration" type="number" min="0" max="10" step="0.1" value="{{settings.unpauseCompositionDuration}}" data-dtype="Number"><span>s</span></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="gst-config-footer">
+    <button type="button" data-config-action="apply"><i class="fa-solid fa-check"></i> Apply</button>
+    <button type="button" data-config-action="save-close"><i class="fa-solid fa-floppy-disk"></i> Apply & Close</button>
+  </footer>
+</div>

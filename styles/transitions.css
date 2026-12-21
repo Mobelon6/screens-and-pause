@@ -1,0 +1,146 @@
+#global-scene-transitions-blackout {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+  will-change: opacity;
+}
+
+/* When Hide UI applies to this client, the blackout covers the Foundry UI too. */
+#global-scene-transitions-blackout.gst-hide-ui {
+  z-index: 2147483646;
+}
+
+/* A real paused-state banner is elevated only while a transition is active.
+   Between transitions Alternative Pause keeps Foundry's normal HUD hierarchy. */
+.gst-pause-above-transition {
+  z-index: 2147483647 !important;
+}
+
+/* During the fully-black hold, hide the real paused-state composition at the
+   visibility level as well as opacity. This prevents a one-frame re-render flash
+   while the temporary Alternative Pause loading composition is shown. */
+.gst-pause-force-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Configuration application ---------------------------------------------- */
+#global-scene-transitions-config .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+#global-scene-transitions-config .global-scene-transitions-config { height: 100%; }
+.gst-config-layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.gst-config-tabs {
+  grid-row: 1 / span 2;
+  padding: 10px;
+  border-right: 1px solid var(--color-border-light-2, #555);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+.gst-config-tabs button {
+  min-height: 38px;
+  text-align: left;
+  justify-content: flex-start;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.gst-config-tabs button.active {
+  background: var(--color-bg-option, rgba(255,255,255,.08));
+  border-color: var(--color-border-highlight, #888);
+}
+.gst-config-panels {
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 18px 22px;
+  overflow-y: auto;
+}
+.gst-tab-panel { display: none; }
+.gst-tab-panel.active { display: block; }
+.gst-tab-panel h2 {
+  margin: 18px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-border-light-2, #555);
+  font-size: 1.1rem;
+}
+.gst-tab-panel h2:first-child { margin-top: 0; }
+.gst-tab-panel .hint { margin: 0 0 12px; opacity: .72; }
+.gst-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.gst-subsection {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-light-2, #555);
+  border-radius: 5px;
+}
+.gst-subsection h3 { margin: 0 0 8px; font-size: 1rem; }
+.gst-field {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 36px;
+  margin: 6px 0;
+}
+.gst-field > label { font-weight: 500; }
+.gst-check { grid-template-columns: minmax(180px, 1fr) auto; }
+.gst-check input { justify-self: end; }
+.gst-inline { display: flex; align-items: center; gap: 6px; }
+.gst-inline input { flex: 1 1 auto; min-width: 0; }
+.gst-transfer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.gst-transfer-list label {
+  min-height: 42px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--color-border-light-2, #555);
+  border-radius: 5px;
+}
+.gst-config-footer {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--color-border-light-2, #555);
+  background: var(--color-bg, rgba(0,0,0,.12));
+}
+@media (max-width: 720px) {
+  .gst-config-layout { grid-template-columns: 145px 1fr; }
+  .gst-grid-2, .gst-transfer-list { grid-template-columns: 1fr; }
+  .gst-field { grid-template-columns: 1fr; gap: 4px; }
+  .gst-check { grid-template-columns: 1fr auto; }
+}
+
+/* Initial world-entry/reload cover. It intentionally sits above the Foundry UI
+   until the first client-local Scene frame is ready, preventing partial UI/Canvas
+   and native pause flashes during startup. */
+#global-scene-transitions-blackout.gst-startup-cover {
+  z-index: 2147483646;
+  display: block;
+  opacity: 1;
+}

@@ -1,0 +1,214 @@
+<div class="ap-settings-shell">
+  <nav class="ap-settings-tabs" aria-label="Alternative Pause settings categories">
+    <button type="button" data-ap-tab="composition"><i class="fa-solid fa-crosshairs"></i><span>Composition</span></button>
+    <button type="button" data-ap-tab="background"><i class="fa-solid fa-layer-group"></i><span>Background</span></button>
+    <button type="button" data-ap-tab="background-image"><i class="fa-solid fa-panorama"></i><span>Background Image</span></button>
+    <button type="button" data-ap-tab="media"><i class="fa-solid fa-photo-film"></i><span>Main Media</span></button>
+    <button type="button" data-ap-tab="text"><i class="fa-solid fa-font"></i><span>Text</span></button>
+    <button type="button" data-ap-tab="text-background"><i class="fa-solid fa-paintbrush"></i><span>Text Background</span></button>
+  </nav>
+
+  <div class="ap-settings-panels">
+    <section data-ap-panel="composition" class="ap-settings-panel">
+      <div class="ap-settings-section">
+        <h2>Composition anchor</h2>
+        <p class="hint">Every visual element is positioned from the same composition center. Element offsets below are local to this anchor.</p>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Horizontal position (%)</label><div class="form-fields"><input type="number" name="horizontalPos" value="{{values.horizontalPos}}" min="0" max="100" step="1"></div></div>
+          <div class="form-group"><label>Vertical position (%)</label><div class="form-fields"><input type="number" name="verticalPos" value="{{values.verticalPos}}" min="0" max="100" step="1"></div></div>
+        </div>
+        <div class="form-group"><label>Respect user UI scale</label><div class="form-fields"><input type="checkbox" name="respectUiScale" {{#if values.respectUiScale}}checked{{/if}}></div><p class="hint">Scales pixel-based sizes and offsets together on each client.</p></div>
+      </div>
+    </section>
+
+    <section data-ap-panel="background" class="ap-settings-panel" hidden>
+      <div class="ap-settings-section">
+        <h2>Background</h2>
+        <div class="form-group"><label>Enable Background</label><div class="form-fields"><input type="checkbox" name="customBackground" {{#if values.customBackground}}checked{{/if}}></div></div>
+        <div data-ap-conditional="background-enabled">
+          <div class="ap-settings-grid-2">
+            <div class="form-group"><label>X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundOffsetX}}"><input type="number" name="backgroundOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundOffsetX}}"></div></div>
+            <div class="form-group"><label>Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundOffsetY}}"><input type="number" name="backgroundOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundOffsetY}}"></div></div>
+            <div class="form-group"><label>Width (% viewport)</label><div class="form-fields"><input type="number" name="backgroundWidth" value="{{values.backgroundWidth}}" min="1" max="200" step="1"></div></div>
+            <div class="form-group"><label>Height (px)</label><div class="form-fields"><input type="number" name="backgroundHeight" value="{{values.backgroundHeight}}" min="1" max="1200" step="1"></div></div>
+            <div class="form-group"><label>Opacity (%)</label><div class="form-fields"><input type="number" name="backgroundOpacity" value="{{values.backgroundOpacity}}" min="0" max="100" step="1"></div></div>
+            <div class="form-group"><label>Color</label><div class="form-fields ap-color-row"><input type="text" name="backgroundColor" value="{{values.backgroundColor}}"><input type="color" data-color-for="backgroundColor" value="{{values.backgroundColor}}"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="background-enabled">
+        <h2>Mask</h2>
+        <p class="hint">Mask position is measured from the same composition center as the Background. Width/Height are percentages of the element size. Corner smoothing: 0 = rectangle, 1 = ellipse (circle at 1:1). Gradient Depth and Strength are coefficients from 0 to 1.</p>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Mask X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundMaskOffsetX}}"><input type="number" name="backgroundMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundMaskOffsetX}}"></div></div>
+          <div class="form-group"><label>Mask Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundMaskOffsetY}}"><input type="number" name="backgroundMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundMaskOffsetY}}"></div></div>
+          <div class="form-group"><label>Mask width (%)</label><div class="form-fields"><input type="number" name="backgroundMaskWidth" value="{{values.backgroundMaskWidth}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Mask height (%)</label><div class="form-fields"><input type="number" name="backgroundMaskHeight" value="{{values.backgroundMaskHeight}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Corner smoothing</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundMaskRoundness" min="0" max="1" step="0.01" value="{{values.backgroundMaskRoundness}}"><input type="number" name="backgroundMaskRoundness" min="0" max="1" step="0.01" value="{{values.backgroundMaskRoundness}}"></div></div>
+          <div class="form-group"><label>Gradient depth</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.backgroundMaskGradientDepth}}"><input type="number" name="backgroundMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.backgroundMaskGradientDepth}}"></div></div>
+          <div class="form-group"><label>Gradient strength</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.backgroundMaskGradientStrength}}"><input type="number" name="backgroundMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.backgroundMaskGradientStrength}}"></div><p class="hint">0 = softer transition; 1 = sharper transition.</p></div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="background-enabled">
+        <h2>Lifecycle animation</h2>
+        <p class="hint">This effect belongs to Background. Its timing is synchronized to each Background Image lifecycle; it never animates Main Media, Text, Text Background or the Background Image itself.</p>
+        <div data-ap-conditional="background-animation-available">
+          <div class="form-group"><label>Animation type</label><div class="form-fields"><select name="animationType"><option value="none" {{#if animationNone}}selected{{/if}}>None</option><option value="pulse" {{#if animationPulse}}selected{{/if}}>Pulse</option><option value="rainbow" {{#if animationRainbow}}selected{{/if}}>Rainbow</option><option value="breath" {{#if animationBreath}}selected{{/if}}>Breath</option><option value="glow" {{#if animationGlow}}selected{{/if}}>Glow</option><option value="shine" {{#if animationShine}}selected{{/if}}>Shine</option></select></div></div>
+          <div data-ap-conditional="animation-options">
+            <div class="form-group"><label>Animation offset (s)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="animationOffset" min="0" max="1" step="0.1" value="{{values.animationOffset}}"><input type="number" name="animationOffset" value="{{values.animationOffset}}" min="0" max="1" step="0.1"></div><p class="hint">Extends the Background effect before Background Image fade-in and after its fade-out. The lifecycle duration itself is calculated automatically.</p></div>
+            <div class="form-group" data-ap-conditional="animation-color"><label>Effect color</label><div class="form-fields ap-color-row"><input type="text" name="animationColor" value="{{values.animationColor}}"><input type="color" data-color-for="animationColor" value="{{values.animationColor}}"></div></div>
+          </div>
+        </div>
+        <p class="hint" data-ap-conditional="background-animation-unavailable">Choose a Background Image folder to synchronize a Background lifecycle animation.</p>
+      </div>
+    </section>
+
+    <section data-ap-panel="background-image" class="ap-settings-panel" hidden>
+      <div class="ap-settings-section">
+        <h2>Source</h2>
+        <div class="form-group"><label>Background Image folder</label><div class="form-fields ap-picker-row"><input type="text" name="backgroundFolderPath" value="{{values.backgroundFolderPath}}"><button type="button" data-ap-picker="folder" data-ap-target="backgroundFolderPath" data-ap-source-key="backgroundFolderSource" data-ap-bucket-key="backgroundFolderBucket" title="Choose folder"><i class="fa-solid fa-folder-open"></i></button></div></div>
+        <div data-ap-conditional="background-image-enabled">
+          <div class="ap-settings-grid-2">
+            <div class="form-group"><label>Selection order</label><div class="form-fields"><select name="backgroundSelectionMode"><option value="order" {{#if backgroundSelectionOrder}}selected{{/if}}>In file-name order</option><option value="random" {{#if backgroundSelectionRandom}}selected{{/if}}>Random</option></select></div></div>
+            <div class="form-group"><label>Change interval (s)</label><div class="form-fields"><input type="number" name="backgroundChangeInterval" value="{{values.backgroundChangeInterval}}" min="1" max="300" step="1"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="background-image-enabled">
+        <h2>Background Image</h2>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundImageOffsetX}}"><input type="number" name="backgroundImageOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundImageOffsetX}}"></div></div>
+          <div class="form-group"><label>Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundImageOffsetY}}"><input type="number" name="backgroundImageOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundImageOffsetY}}"></div></div>
+          <div class="form-group"><label>Width (% viewport)</label><div class="form-fields"><input type="number" name="backgroundImageWidth" value="{{values.backgroundImageWidth}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Height (px)</label><div class="form-fields"><input type="number" name="backgroundImageHeight" value="{{values.backgroundImageHeight}}" min="1" max="1200" step="1"></div></div>
+          <div class="form-group"><label>Opacity (%)</label><div class="form-fields"><input type="number" name="backgroundImageOpacity" value="{{values.backgroundImageOpacity}}" min="0" max="100" step="1"></div></div>
+          <div class="form-group"><label>Color</label><div class="form-fields ap-color-row"><input type="text" name="backgroundImageColor" value="{{values.backgroundImageColor}}"><input type="color" data-color-for="backgroundImageColor" value="{{values.backgroundImageColor}}"></div><p class="hint">Multiplicative tint; white keeps the original colors.</p></div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="background-image-enabled">
+        <h2>Mask</h2>
+        <p class="hint">Mask position uses the composition center, independently from the image offset.</p>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Mask X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundImageMaskOffsetX}}"><input type="number" name="backgroundImageMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.backgroundImageMaskOffsetX}}"></div></div>
+          <div class="form-group"><label>Mask Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundImageMaskOffsetY}}"><input type="number" name="backgroundImageMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.backgroundImageMaskOffsetY}}"></div></div>
+          <div class="form-group"><label>Mask width (%)</label><div class="form-fields"><input type="number" name="backgroundImageMaskWidth" value="{{values.backgroundImageMaskWidth}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Mask height (%)</label><div class="form-fields"><input type="number" name="backgroundImageMaskHeight" value="{{values.backgroundImageMaskHeight}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Corner smoothing</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageMaskRoundness" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskRoundness}}"><input type="number" name="backgroundImageMaskRoundness" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskRoundness}}"></div></div>
+          <div class="form-group"><label>Gradient depth</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskGradientDepth}}"><input type="number" name="backgroundImageMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskGradientDepth}}"></div></div>
+          <div class="form-group"><label>Gradient strength</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="backgroundImageMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskGradientStrength}}"><input type="number" name="backgroundImageMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.backgroundImageMaskGradientStrength}}"></div><p class="hint">0 = softer transition; 1 = sharper transition.</p></div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="background-image-enabled">
+        <h2>Image transition</h2>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Fade out</label><div class="form-fields"><select name="backgroundFadeOutAnimation"><option value="" {{#if backgroundFadeOutNone}}selected{{/if}}>Instant</option><option value="centerFade" {{#if backgroundFadeOutCenter}}selected{{/if}}>Center Fade</option></select></div></div>
+          <div class="form-group"><label>Fade in</label><div class="form-fields"><select name="backgroundFadeInAnimation"><option value="" {{#if backgroundFadeInNone}}selected{{/if}}>Instant</option><option value="centerFade" {{#if backgroundFadeInCenter}}selected{{/if}}>Center Fade</option></select></div></div>
+          <div class="form-group"><label>Gap between phases (s)</label><div class="form-fields"><input type="number" name="backgroundAnimationDelay" value="{{values.backgroundAnimationDelay}}" min="0" max="10" step="0.1"></div></div>
+          <div class="form-group"><label>Total transition duration (s)</label><div class="form-fields"><input type="number" name="backgroundImageOverallAnimationDuration" value="{{values.backgroundImageOverallAnimationDuration}}" min="0.5" max="60" step="0.1"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-ap-panel="media" class="ap-settings-panel" hidden>
+      <div class="ap-settings-section">
+        <h2>Main Media source</h2>
+        <div class="form-group"><label>Media source</label><div class="form-fields"><select name="mediaMode"><option value="single" {{#if mediaModeSingle}}selected{{/if}}>Single file</option><option value="folder" {{#if mediaModeFolder}}selected{{/if}}>Folder playlist</option></select></div></div>
+        <div class="form-group" data-ap-conditional="media-single"><label>Pause media file</label><div class="form-fields ap-picker-row"><input type="text" name="singleMediaPath" value="{{values.singleMediaPath}}"><button type="button" data-ap-picker="file" data-ap-target="singleMediaPath" title="Choose image or video"><i class="fa-solid fa-file-import"></i></button></div></div>
+        <div data-ap-conditional="media-folder">
+          <div class="form-group"><label>Pause media folder</label><div class="form-fields ap-picker-row"><input type="text" name="folderPath" value="{{values.folderPath}}"><button type="button" data-ap-picker="folder" data-ap-target="folderPath" data-ap-source-key="folderSource" data-ap-bucket-key="folderBucket" title="Choose folder"><i class="fa-solid fa-folder-open"></i></button></div></div>
+          <div class="ap-settings-grid-2">
+            <div class="form-group"><label>Selection order</label><div class="form-fields"><select name="mediaSelectionMode"><option value="order" {{#if mediaSelectionOrder}}selected{{/if}}>In file-name order</option><option value="random" {{#if mediaSelectionRandom}}selected{{/if}}>Random</option></select></div></div>
+            <div class="form-group"><label>Randomize playback count</label><div class="form-fields"><input type="checkbox" name="randomizeMediaInterval" {{#if values.randomizeMediaInterval}}checked{{/if}}></div></div>
+          </div>
+          <div class="form-group" data-ap-conditional="media-fixed-playbacks"><label>Change after playbacks</label><div class="form-fields"><input type="number" name="mediaChangeInterval" value="{{values.mediaChangeInterval}}" min="1" max="100" step="1"></div></div>
+        </div>
+      </div>
+      <div class="ap-settings-section">
+        <h2>Main Media</h2>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="mediaOffsetX" min="-1000" max="1000" step="1" value="{{values.mediaOffsetX}}"><input type="number" name="mediaOffsetX" min="-1000" max="1000" step="1" value="{{values.mediaOffsetX}}"></div></div>
+          <div class="form-group"><label>Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="mediaOffsetY" min="-1000" max="1000" step="1" value="{{values.mediaOffsetY}}"><input type="number" name="mediaOffsetY" min="-1000" max="1000" step="1" value="{{values.mediaOffsetY}}"></div></div>
+          <div class="form-group"><label>Width (px)</label><div class="form-fields"><input type="number" name="mediaWidth" value="{{values.mediaWidth}}" min="1" max="2000" step="1"></div></div>
+          <div class="form-group"><label>Height (px)</label><div class="form-fields"><input type="number" name="mediaHeight" value="{{values.mediaHeight}}" min="1" max="2000" step="1"></div></div>
+          <div class="form-group"><label>Opacity (%)</label><div class="form-fields"><input type="number" name="mediaOpacity" value="{{values.mediaOpacity}}" min="0" max="100" step="1"></div></div>
+        </div>
+      </div>
+      <div class="ap-settings-section">
+        <h2>Rotation</h2>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Initial rotation (deg)</label><div class="form-fields"><input type="number" name="mediaRotation" value="{{values.mediaRotation}}" min="0" max="360" step="1"></div></div>
+          <div class="form-group"><label>Seconds per rotation</label><div class="form-fields"><input type="number" name="mediaRotationSpeed" value="{{values.mediaRotationSpeed}}" min="0" step="0.1"></div><p class="hint">0 disables rotation.</p></div>
+          <div class="form-group" data-ap-conditional="media-rotation-active"><label>Reverse rotation</label><div class="form-fields"><input type="checkbox" name="mediaReverseRotation" {{#if values.mediaReverseRotation}}checked{{/if}}></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-ap-panel="text" class="ap-settings-panel" hidden>
+      <div class="ap-settings-section">
+        <h2>Messages</h2>
+        <div class="form-group"><label>Pause message list</label><div class="form-fields"><button type="button" data-ap-open-messages><i class="fa-solid fa-file-lines"></i> Edit messages</button></div></div>
+        <div class="form-group"><label>Synchronize from GM</label><div class="form-fields"><input type="checkbox" name="textSync" {{#if values.textSync}}checked{{/if}}></div></div>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Selection mode</label><div class="form-fields"><select name="textSelectionMode"><option value="ordered" {{#if textSelectionOrdered}}selected{{/if}}>In order</option><option value="random" {{#if textSelectionRandom}}selected{{/if}}>Random</option><option value="perceivedRandom" {{#if textSelectionPerceived}}selected{{/if}}>Random, less repetition</option></select></div></div>
+          <div class="form-group"><label>Change interval (s)</label><div class="form-fields"><input type="number" name="textChangeInterval" value="{{values.textChangeInterval}}" step="1"></div></div>
+        </div>
+      </div>
+      <div class="ap-settings-section">
+        <h2>Text</h2>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textOffsetX" min="-1000" max="1000" step="1" value="{{values.textOffsetX}}"><input type="number" name="textOffsetX" min="-1000" max="1000" step="1" value="{{values.textOffsetX}}"></div></div>
+          <div class="form-group"><label>Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="lineOffset" min="-1000" max="1000" step="1" value="{{values.lineOffset}}"><input type="number" name="lineOffset" min="-1000" max="1000" step="1" value="{{values.lineOffset}}"></div></div>
+          <div class="form-group"><label>Color</label><div class="form-fields ap-color-row"><input type="text" name="fontColor" value="{{values.fontColor}}"><input type="color" data-color-for="fontColor" value="{{values.fontColor}}"></div></div>
+          <div class="form-group"><label>Maximum width (% viewport)</label><div class="form-fields"><input type="number" name="textWidth" value="{{values.textWidth}}" min="1" max="100" step="1"></div></div>
+        </div>
+      </div>
+      <div class="ap-settings-section">
+        <h2>Typography</h2>
+        <div class="form-group"><label>Font family</label><div class="form-fields"><input type="text" name="fontFamily" value="{{values.fontFamily}}"></div></div>
+        <div class="form-group"><label>Load from Google Fonts</label><div class="form-fields"><input type="checkbox" name="useGoogleFont" {{#if values.useGoogleFont}}checked{{/if}}></div></div>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Font size (em)</label><div class="form-fields"><input type="number" name="fontSize" value="{{values.fontSize}}" min="0.1" max="20" step="0.1"></div></div>
+          <div class="form-group"><label>Line height (rem)</label><div class="form-fields"><input type="number" name="lineHeight" value="{{values.lineHeight}}" min="0.1" max="10" step="0.1"></div></div>
+          <div class="form-group"><label>Alignment</label><div class="form-fields"><select name="textAlign"><option value="left" {{#if textAlignLeft}}selected{{/if}}>Left</option><option value="center" {{#if textAlignCenter}}selected{{/if}}>Center</option><option value="right" {{#if textAlignRight}}selected{{/if}}>Right</option></select></div></div>
+          <div class="form-group"><label>Capitalization</label><div class="form-fields"><select name="fontCaps"><option value="none" {{#if capsNone}}selected{{/if}}>None</option><option value="capitalize" {{#if capsCapitalize}}selected{{/if}}>Capitalize words</option><option value="uppercase" {{#if capsUppercase}}selected{{/if}}>Uppercase</option></select></div></div>
+        </div>
+        <div class="ap-settings-grid-3">
+          <div class="form-group"><label>Bold</label><div class="form-fields"><input type="checkbox" name="fontBold" {{#if values.fontBold}}checked{{/if}}></div></div>
+          <div class="form-group"><label>Italic</label><div class="form-fields"><input type="checkbox" name="fontItalic" {{#if values.fontItalic}}checked{{/if}}></div></div>
+          <div class="form-group"><label>Small caps</label><div class="form-fields"><input type="checkbox" name="fontSmallCaps" {{#if values.fontSmallCaps}}checked{{/if}}></div></div>
+          <div class="form-group"><label>Drop shadow</label><div class="form-fields"><input type="checkbox" name="textShadow" {{#if values.textShadow}}checked{{/if}}></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-ap-panel="text-background" class="ap-settings-panel" hidden>
+      <div class="ap-settings-section">
+        <h2>Text Background</h2>
+        <div class="form-group"><label>Enable Text Background</label><div class="form-fields"><input type="checkbox" name="textLabelEnabled" {{#if values.textLabelEnabled}}checked{{/if}}></div></div>
+        <div data-ap-conditional="text-background-enabled">
+          <div class="ap-settings-grid-2">
+            <div class="form-group"><label>X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundOffsetX" min="-1000" max="1000" step="1" value="{{values.textBackgroundOffsetX}}"><input type="number" name="textBackgroundOffsetX" min="-1000" max="1000" step="1" value="{{values.textBackgroundOffsetX}}"></div></div>
+            <div class="form-group"><label>Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundOffsetY" min="-1000" max="1000" step="1" value="{{values.textBackgroundOffsetY}}"><input type="number" name="textBackgroundOffsetY" min="-1000" max="1000" step="1" value="{{values.textBackgroundOffsetY}}"></div></div>
+            <div class="form-group"><label>Width (%)</label><div class="form-fields"><input type="number" name="textBackgroundWidth" value="{{values.textBackgroundWidth}}" min="25" max="300" step="1"></div><p class="hint">100% = the calibrated adaptive width around the current text.</p></div>
+            <div class="form-group"><label>Height (px)</label><div class="form-fields"><input type="number" name="textBackgroundHeight" value="{{values.textBackgroundHeight}}" min="1" max="400" step="1"></div></div>
+            <div class="form-group"><label>Opacity (%)</label><div class="form-fields"><input type="number" name="textBackgroundOpacity" value="{{values.textBackgroundOpacity}}" min="0" max="100" step="1"></div></div>
+            <div class="form-group"><label>Color</label><div class="form-fields ap-color-row"><input type="text" name="textBackgroundColor" value="{{values.textBackgroundColor}}"><input type="color" data-color-for="textBackgroundColor" value="{{values.textBackgroundColor}}"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap-settings-section" data-ap-conditional="text-background-enabled">
+        <h2>Mask</h2>
+        <p class="hint">Mask position uses the composition center independently from the Text Background offset. Width/Height are percentages of the current adaptive background size.</p>
+        <div class="ap-settings-grid-2">
+          <div class="form-group"><label>Mask X offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.textBackgroundMaskOffsetX}}"><input type="number" name="textBackgroundMaskOffsetX" min="-1000" max="1000" step="1" value="{{values.textBackgroundMaskOffsetX}}"></div></div>
+          <div class="form-group"><label>Mask Y offset (px)</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.textBackgroundMaskOffsetY}}"><input type="number" name="textBackgroundMaskOffsetY" min="-1000" max="1000" step="1" value="{{values.textBackgroundMaskOffsetY}}"></div></div>
+          <div class="form-group"><label>Mask width (%)</label><div class="form-fields"><input type="number" name="textBackgroundMaskWidth" value="{{values.textBackgroundMaskWidth}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Mask height (%)</label><div class="form-fields"><input type="number" name="textBackgroundMaskHeight" value="{{values.textBackgroundMaskHeight}}" min="1" max="200" step="1"></div></div>
+          <div class="form-group"><label>Corner smoothing</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundMaskRoundness" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskRoundness}}"><input type="number" name="textBackgroundMaskRoundness" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskRoundness}}"></div></div>
+          <div class="form-group"><label>Gradient depth</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskGradientDepth}}"><input type="number" name="textBackgroundMaskGradientDepth" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskGradientDepth}}"></div></div>
+          <div class="form-group"><label>Gradient strength</label><div class="form-fields ap-range-pair"><input type="range" data-ap-range-for="textBackgroundMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskGradientStrength}}"><input type="number" name="textBackgroundMaskGradientStrength" min="0" max="1" step="0.01" value="{{values.textBackgroundMaskGradientStrength}}"></div><p class="hint">0 = softer transition; 1 = sharper transition.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

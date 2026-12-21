@@ -1,0 +1,22 @@
+export const DEFAULT_PROFILE_SETTINGS = Object.freeze({
+  "enabled": true,
+  "overwrite": true,
+  "transitionType": "custom:fade-through-black",
+  "outTransition": "fade",
+  "fadeOutDuration": 1,
+  "inTransition": "fade",
+  "fadeInDuration": 1,
+  "playOnSwitch": "players",
+  "playOnActivate": "all",
+  "hideUi": "players",
+  "transferBackground": false,
+  "transferText": true,
+  "transferTextBackground": true,
+  "transferMainMedia": true,
+  "transferBackgroundImage": true,
+  "syncAlternativePauseAnimations": false,
+  "pauseCompositionAnimation": "fade",
+  "pauseCompositionDuration": 0.5,
+  "unpauseCompositionAnimation": "fade",
+  "unpauseCompositionDuration": 0.5
+});

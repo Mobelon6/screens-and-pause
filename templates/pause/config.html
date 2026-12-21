@@ -1,0 +1,226 @@
+<div class="ap-config-layout">
+  <nav class="ap-config-tabs" aria-label="Alternative Pause settings tabs">
+    <button type="button" class="active" data-tab-target="general">General</button>
+    <button type="button" data-tab-target="background">Background</button>
+    <button type="button" data-tab-target="pauseLabel">Pause Label</button>
+    <button type="button" data-tab-target="backgroundImage">Background Image</button>
+    <button type="button" data-tab-target="media">Main Media</button>
+    <button type="button" data-tab-target="text">Text</button>
+    <button type="button" data-tab-target="textBackground">Text Background</button>
+  </nav>
+
+  <div class="ap-config-panels">
+    <section class="ap-tab-panel active" data-tab-panel="general">
+      <h2>Composition Center</h2>
+      <p class="hint">0 / 0 is the center of the screen. General offsets are viewport-relative so the anchor stays in the same relative position on different screen sizes.</p>
+      <input name="general.positionUnit" type="hidden" value="{{config.general.positionUnit}}"><div class="ap-field"><label>X Offset</label><div class="ap-slider"><input type="range" min="-50" max="50" step="0.1" data-pair="general.centerX"><input name="general.centerX" type="number" min="-100" max="100" step="0.1" value="{{config.general.centerX}}" data-dtype="Number"><span>vw</span></div></div>
+      <div class="ap-field"><label>Y Offset</label><div class="ap-slider"><input type="range" min="-50" max="50" step="0.1" data-pair="general.centerY"><input name="general.centerY" type="number" min="-100" max="100" step="0.1" value="{{config.general.centerY}}" data-dtype="Number"><span>vh</span></div></div>
+      <h2>Scaling</h2>
+      <div class="ap-field ap-check"><label>Respect User UI Scale</label><input name="general.respectUiScale" type="checkbox" {{checked config.general.respectUiScale}}></div>
+      <h2>Pause Animation</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Pause Animation</label><select name="general.pauseAnimation">{{selectOptions choices.pauseAnimation selected=config.general.pauseAnimation}}</select></div>
+        <div class="ap-field"><label>Pause Duration</label><div class="ap-inline"><input name="general.pauseDuration" type="number" min="0" max="10" step="0.1" value="{{config.general.pauseDuration}}" data-dtype="Number"><span>s</span></div></div>
+        <div class="ap-field"><label>Unpause Animation</label><select name="general.unpauseAnimation">{{selectOptions choices.unpauseAnimation selected=config.general.unpauseAnimation}}</select></div>
+        <div class="ap-field"><label>Unpause Duration</label><div class="ap-inline"><input name="general.unpauseDuration" type="number" min="0" max="10" step="0.1" value="{{config.general.unpauseDuration}}" data-dtype="Number"><span>s</span></div></div>
+      </div>
+      <h2>Sounds</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Pause Sound</label><div class="ap-source"><input name="general.pauseSound" value="{{config.general.pauseSound}}" placeholder="path/to/pause.ogg"><button type="button" data-file-picker="general.pauseSound" data-file-kind="audio"><i class="fa-solid fa-folder-open"></i></button></div></div>
+        <div class="ap-field"><label>Unpause Sound</label><div class="ap-source"><input name="general.unpauseSound" value="{{config.general.unpauseSound}}" placeholder="path/to/unpause.ogg"><button type="button" data-file-picker="general.unpauseSound" data-file-kind="audio"><i class="fa-solid fa-folder-open"></i></button></div></div>
+      </div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="background">
+      <h2>Element</h2>
+      <div class="ap-field ap-check"><label>Enabled</label><input name="background.enabled" type="checkbox" {{checked config.background.enabled}}></div>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>X Offset</label><input name="background.x" type="number" value="{{config.background.x}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Y Offset</label><input name="background.y" type="number" value="{{config.background.y}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Width</label><input name="background.width" type="number" min="1" value="{{config.background.width}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Height</label><input name="background.height" type="number" min="1" value="{{config.background.height}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="background.opacity"><input name="background.opacity" type="number" min="0" max="100" value="{{config.background.opacity}}" data-dtype="Number"><span>%</span></div></div>
+        <div class="ap-field"><label>Color</label><div class="ap-color"><input name="background.color" value="{{config.background.color}}"><input type="color" data-color-pair="background.color"></div></div>
+      </div>
+      <h2>Animation</h2>
+      <p class="hint">The Background animation is phase-locked to the Background Image playlist. Offset extends the effect before image fade-in and after image fade-out; it does not create a separate timer.</p>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Animation</label><select name="background.animation.type">{{selectOptions choices.backgroundAnimation selected=config.background.animation.type}}</select></div>
+        <div class="ap-field"><label>Animation Offset</label><div class="ap-inline"><input name="background.animation.offset" type="number" min="0" max="1" step="0.1" value="{{config.background.animation.offset}}" data-dtype="Number"><span>s</span></div></div>
+      </div>
+      <div data-show-field="background.animation.type" data-show-value="breath|glow|shine">
+        <div class="ap-field"><label>Animation Color</label><div class="ap-color"><input name="background.animation.color" value="{{config.background.animation.color}}"><input type="color" data-color-pair="background.animation.color"></div></div>
+      </div>
+      <h2>Mask</h2>
+<div class="ap-grid-2">
+  <div class="ap-field"><label>X Offset</label><input name="background.mask.x" type="number" value="{{config.background.mask.x}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Y Offset</label><input name="background.mask.y" type="number" value="{{config.background.mask.y}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Width</label><input name="background.mask.width" type="number" min="1" value="{{config.background.mask.width}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Height</label><input name="background.mask.height" type="number" min="1" value="{{config.background.mask.height}}" data-dtype="Number"></div>
+</div>
+<div class="ap-field"><label>Corner Smoothing</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="background.mask.cornerSmoothing"><input name="background.mask.cornerSmoothing" type="number" min="0" max="1" step="0.01" value="{{config.background.mask.cornerSmoothing}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Depth</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="background.mask.gradientDepth"><input name="background.mask.gradientDepth" type="number" min="0" max="1" step="0.01" value="{{config.background.mask.gradientDepth}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Strength</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="background.mask.gradientStrength"><input name="background.mask.gradientStrength" type="number" min="0" max="1" step="0.01" value="{{config.background.mask.gradientStrength}}" data-dtype="Number"></div></div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="pauseLabel">
+      <h2>Element</h2>
+      <div class="ap-field ap-check"><label>Enabled</label><input name="pauseLabel.enabled" type="checkbox" {{checked config.pauseLabel.enabled}}></div>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Height</label><input name="pauseLabel.height" type="number" min="1" value="{{config.pauseLabel.height}}" data-dtype="Number"></div>
+      </div>
+      <h2>Label Gradient</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Color</label><div class="ap-color"><input name="pauseLabel.gradient.color" value="{{config.pauseLabel.gradient.color}}"><input type="color" data-color-pair="pauseLabel.gradient.color"></div></div>
+        <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="pauseLabel.gradient.opacity"><input name="pauseLabel.gradient.opacity" type="number" min="0" max="100" value="{{config.pauseLabel.gradient.opacity}}" data-dtype="Number"><span>%</span></div></div>
+        <div class="ap-field"><label>Edge Fade</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="pauseLabel.gradient.edgeFade"><input name="pauseLabel.gradient.edgeFade" type="number" min="0" max="100" value="{{config.pauseLabel.gradient.edgeFade}}" data-dtype="Number"><span>%</span></div></div>
+      </div>
+      <h2>Border Gradient</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Base Color</label><div class="ap-color"><input name="pauseLabel.border.baseColor" value="{{config.pauseLabel.border.baseColor}}"><input type="color" data-color-pair="pauseLabel.border.baseColor"></div></div>
+        <div class="ap-field"><label>Highlight Color</label><div class="ap-color"><input name="pauseLabel.border.highlightColor" value="{{config.pauseLabel.border.highlightColor}}"><input type="color" data-color-pair="pauseLabel.border.highlightColor"></div></div>
+        <div class="ap-field"><label>Shadow Color</label><div class="ap-color"><input name="pauseLabel.border.shadowColor" value="{{config.pauseLabel.border.shadowColor}}"><input type="color" data-color-pair="pauseLabel.border.shadowColor"></div></div>
+        <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="pauseLabel.border.opacity"><input name="pauseLabel.border.opacity" type="number" min="0" max="100" value="{{config.pauseLabel.border.opacity}}" data-dtype="Number"><span>%</span></div></div>
+        <div class="ap-field"><label>Edge Fade</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="pauseLabel.border.edgeFade"><input name="pauseLabel.border.edgeFade" type="number" min="0" max="100" value="{{config.pauseLabel.border.edgeFade}}" data-dtype="Number"><span>%</span></div></div>
+      </div>
+      <h2>Animation</h2>
+      <div class="ap-field"><label>Animation</label><select name="pauseLabel.animation.type">{{selectOptions choices.pauseLabelAnimation selected=config.pauseLabel.animation.type}}</select></div>
+      <div data-show-field="pauseLabel.animation.type" data-show-value="pulse|rainbow|breath|glow">
+        <div class="ap-field"><label>Duration</label><div class="ap-inline"><input name="pauseLabel.animation.duration" type="number" min="0.1" step="0.1" value="{{config.pauseLabel.animation.duration}}" data-dtype="Number"><span>s</span></div></div>
+        <div class="ap-field"><label>Color</label><div class="ap-color"><input name="pauseLabel.animation.color" value="{{config.pauseLabel.animation.color}}"><input type="color" data-color-pair="pauseLabel.animation.color"></div></div>
+      </div>
+      <h2>Pause / Unpause Animation</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>Start Delay</label><div class="ap-inline"><input name="pauseLabel.lifecycle.startDelay" type="number" min="0" step="0.1" value="{{config.pauseLabel.lifecycle.startDelay}}" data-dtype="Number"><span>s</span></div></div>
+        <div class="ap-field"><label>Fade In Duration</label><div class="ap-inline"><input name="pauseLabel.lifecycle.fadeInDuration" type="number" min="0" step="0.1" value="{{config.pauseLabel.lifecycle.fadeInDuration}}" data-dtype="Number"><span>s</span></div></div>
+        <div class="ap-field"><label>Fade Out Duration</label><div class="ap-inline"><input name="pauseLabel.lifecycle.fadeOutDuration" type="number" min="0" step="0.1" value="{{config.pauseLabel.lifecycle.fadeOutDuration}}" data-dtype="Number"><span>s</span></div></div>
+      </div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="backgroundImage">
+      <h2>Source</h2>
+      <div class="ap-field"><label>Source</label><div class="ap-source"><input name="backgroundImage.source" value="{{config.backgroundImage.source}}" placeholder="path/file.webp or path/folder/*"><button type="button" data-source-picker="backgroundImage" data-source-kind="image"><i class="fa-solid fa-folder-open"></i></button></div><input type="hidden" name="backgroundImage.sourceStorage" value="{{config.backgroundImage.sourceStorage}}"><input type="hidden" name="backgroundImage.sourceBucket" value="{{config.backgroundImage.sourceBucket}}"></div>
+      <div data-folder-only="backgroundImage"><h2>Playlist</h2><div class="ap-grid-2"><div class="ap-field"><label>Selection Mode</label><select name="backgroundImage.selectionMode">{{selectOptions choices.selection selected=config.backgroundImage.selectionMode}}</select></div><div class="ap-field"><label>Change Interval</label><div class="ap-inline"><input name="backgroundImage.changeInterval" type="number" min="0.1" step="0.1" value="{{config.backgroundImage.changeInterval}}" data-dtype="Number"><span>s</span></div></div></div></div>
+      <h2>Canvas</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>X Offset</label><input name="backgroundImage.x" type="number" value="{{config.backgroundImage.x}}" data-dtype="Number"></div><div class="ap-field"><label>Y Offset</label><input name="backgroundImage.y" type="number" value="{{config.backgroundImage.y}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Width</label><input name="backgroundImage.width" type="number" min="1" value="{{config.backgroundImage.width}}" data-dtype="Number"></div><div class="ap-field"><label>Height</label><input name="backgroundImage.height" type="number" min="1" value="{{config.backgroundImage.height}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="backgroundImage.opacity"><input name="backgroundImage.opacity" type="number" min="0" max="100" value="{{config.backgroundImage.opacity}}" data-dtype="Number"><span>%</span></div></div>
+        <div class="ap-field"><label>Color / Tint</label><div class="ap-color"><input name="backgroundImage.color" value="{{config.backgroundImage.color}}"><input type="color" data-color-pair="backgroundImage.color"></div></div>
+      </div>
+      <h2>Image</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>X Offset</label><input name="backgroundImage.image.x" type="number" value="{{config.backgroundImage.image.x}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Y Offset</label><input name="backgroundImage.image.y" type="number" value="{{config.backgroundImage.image.y}}" data-dtype="Number"></div>
+      </div>
+      <div class="ap-field"><label>Scale</label><div class="ap-slider"><input type="range" min="0.1" max="1.9" step="0.01" data-pair="backgroundImage.image.scale"><input name="backgroundImage.image.scale" type="number" min="0.1" max="1.9" step="0.01" value="{{config.backgroundImage.image.scale}}" data-dtype="Number"><span>×</span></div></div>
+      <h2>Mask</h2>
+<div class="ap-grid-2">
+  <div class="ap-field"><label>X Offset</label><input name="backgroundImage.mask.x" type="number" value="{{config.backgroundImage.mask.x}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Y Offset</label><input name="backgroundImage.mask.y" type="number" value="{{config.backgroundImage.mask.y}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Width</label><input name="backgroundImage.mask.width" type="number" min="1" value="{{config.backgroundImage.mask.width}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Height</label><input name="backgroundImage.mask.height" type="number" min="1" value="{{config.backgroundImage.mask.height}}" data-dtype="Number"></div>
+</div>
+<div class="ap-field"><label>Corner Smoothing</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="backgroundImage.mask.cornerSmoothing"><input name="backgroundImage.mask.cornerSmoothing" type="number" min="0" max="1" step="0.01" value="{{config.backgroundImage.mask.cornerSmoothing}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Depth</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="backgroundImage.mask.gradientDepth"><input name="backgroundImage.mask.gradientDepth" type="number" min="0" max="1" step="0.01" value="{{config.backgroundImage.mask.gradientDepth}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Strength</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="backgroundImage.mask.gradientStrength"><input name="backgroundImage.mask.gradientStrength" type="number" min="0" max="1" step="0.01" value="{{config.backgroundImage.mask.gradientStrength}}" data-dtype="Number"></div></div>
+
+      <h2>Transition</h2>
+      <div class="ap-grid-2"><div class="ap-field"><label>Fade Out Animation</label><select name="backgroundImage.transition.fadeOut">{{selectOptions choices.transition selected=config.backgroundImage.transition.fadeOut}}</select></div><div class="ap-field"><label>Fade In Animation</label><select name="backgroundImage.transition.fadeIn">{{selectOptions choices.transition selected=config.backgroundImage.transition.fadeIn}}</select></div><div class="ap-field"><label>Delay</label><div class="ap-inline"><input name="backgroundImage.transition.delay" type="number" min="0" step="0.1" value="{{config.backgroundImage.transition.delay}}" data-dtype="Number"><span>s</span></div></div><div class="ap-field"><label>Overall Duration</label><div class="ap-inline"><input name="backgroundImage.transition.duration" type="number" min="0" step="0.1" value="{{config.backgroundImage.transition.duration}}" data-dtype="Number"><span>s</span></div></div></div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="media">
+      <h2>Source</h2>
+      <div class="ap-field"><label>Source</label><div class="ap-source"><input name="media.source" value="{{config.media.source}}" placeholder="path/file.webm or path/folder/*"><button type="button" data-source-picker="media" data-source-kind="media"><i class="fa-solid fa-folder-open"></i></button></div><input type="hidden" name="media.sourceStorage" value="{{config.media.sourceStorage}}"><input type="hidden" name="media.sourceBucket" value="{{config.media.sourceBucket}}"></div>
+      <div data-folder-only="media"><h2>Playlist</h2><div class="ap-grid-2"><div class="ap-field"><label>Selection Mode</label><select name="media.selectionMode">{{selectOptions choices.selection selected=config.media.selectionMode}}</select></div><div class="ap-field"><label>Change Interval</label><input name="media.changeInterval" type="number" min="1" step="1" value="{{config.media.changeInterval}}" data-dtype="Number"></div><div class="ap-field"><label>Start Delay</label><div class="ap-inline"><input name="media.startDelay" type="number" min="0" step="0.1" value="{{config.media.startDelay}}" data-dtype="Number"><span>s</span></div></div><div class="ap-field ap-check"><label>Random Start</label><input name="media.randomStart" type="checkbox" {{checked config.media.randomStart}}></div><div class="ap-field"><label>Delay</label><div class="ap-inline"><input name="media.delay" type="number" min="0" step="0.1" value="{{config.media.delay}}" data-dtype="Number"><span>s</span></div></div><div class="ap-field ap-check"><label>Random Delay</label><input name="media.randomDelay" type="checkbox" {{checked config.media.randomDelay}}></div><div class="ap-field ap-check"><label>Random Interval (1–5 playbacks)</label><input name="media.randomInterval" type="checkbox" {{checked config.media.randomInterval}}></div></div></div>
+      <h2>Element</h2><div class="ap-grid-2"><div class="ap-field"><label>X Offset</label><input name="media.x" type="number" value="{{config.media.x}}" data-dtype="Number"></div><div class="ap-field"><label>Y Offset</label><input name="media.y" type="number" value="{{config.media.y}}" data-dtype="Number"></div><div class="ap-field"><label>Width</label><input name="media.width" type="number" min="1" value="{{config.media.width}}" data-dtype="Number"></div><div class="ap-field"><label>Height</label><input name="media.height" type="number" min="1" value="{{config.media.height}}" data-dtype="Number"></div><div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="media.opacity"><input name="media.opacity" type="number" min="0" max="100" value="{{config.media.opacity}}" data-dtype="Number"><span>%</span></div></div></div>
+      <h2>Mask</h2>
+      <div class="ap-grid-2">
+        <div class="ap-field"><label>X Offset</label><input name="media.mask.x" type="number" value="{{config.media.mask.x}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Y Offset</label><input name="media.mask.y" type="number" value="{{config.media.mask.y}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Width</label><input name="media.mask.width" type="number" min="1" value="{{config.media.mask.width}}" data-dtype="Number"></div>
+        <div class="ap-field"><label>Height</label><input name="media.mask.height" type="number" min="1" value="{{config.media.mask.height}}" data-dtype="Number"></div>
+      </div>
+      <div class="ap-field"><label>Corner Smoothing</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="media.mask.cornerSmoothing"><input name="media.mask.cornerSmoothing" type="number" min="0" max="1" step="0.01" value="{{config.media.mask.cornerSmoothing}}" data-dtype="Number"></div></div>
+      <div class="ap-field"><label>Gradient Depth</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="media.mask.gradientDepth"><input name="media.mask.gradientDepth" type="number" min="0" max="1" step="0.01" value="{{config.media.mask.gradientDepth}}" data-dtype="Number"></div></div>
+      <div class="ap-field"><label>Gradient Strength</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="media.mask.gradientStrength"><input name="media.mask.gradientStrength" type="number" min="0" max="1" step="0.01" value="{{config.media.mask.gradientStrength}}" data-dtype="Number"></div></div>
+      <h2>Shadow</h2>
+      <div class="ap-field ap-check"><label>Enabled</label><input name="media.shadow.enabled" type="checkbox" {{checked config.media.shadow.enabled}}></div>
+      <div data-show-field="media.shadow.enabled" data-show-value="true">
+        <div class="ap-grid-2">
+          <div class="ap-field"><label>Ground Line</label><div class="ap-inline"><input name="media.shadow.groundY" type="number" min="0" max="100" step="0.1" value="{{config.media.shadow.groundY}}" data-dtype="Number"><span>%</span></div></div>
+          <div class="ap-field"><label>Projected Length</label><div class="ap-inline"><input name="media.shadow.length" type="number" min="10" max="120" step="1" value="{{config.media.shadow.length}}" data-dtype="Number"><span>%</span></div></div>
+          <div class="ap-field"><label>Surface Pitch</label><div class="ap-inline"><input name="media.shadow.pitch" type="number" min="0" max="82" step="1" value="{{config.media.shadow.pitch}}" data-dtype="Number"><span>°</span></div></div>
+          <div class="ap-field"><label>Perspective</label><div class="ap-inline"><input name="media.shadow.perspective" type="number" min="100" max="3000" step="25" value="{{config.media.shadow.perspective}}" data-dtype="Number"><span>px</span></div></div>
+          <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="media.shadow.opacity"><input name="media.shadow.opacity" type="number" min="0" max="100" step="1" value="{{config.media.shadow.opacity}}" data-dtype="Number"><span>%</span></div></div>
+          <div class="ap-field"><label>Blur</label><div class="ap-inline"><input name="media.shadow.blur" type="number" min="0" max="32" step="0.5" value="{{config.media.shadow.blur}}" data-dtype="Number"><span>px</span></div></div>
+        </div>
+      </div>
+      <h2>Animation</h2><div class="ap-field"><label>Animation</label><select name="media.animation.type">{{selectOptions choices.mediaAnimation selected=config.media.animation.type}}</select></div><div data-show-field="media.animation.type" data-show-value="rotation"><div class="ap-grid-2"><div class="ap-field"><label>Initial Rotation</label><div class="ap-inline"><input name="media.animation.initialRotation" type="number" step="1" value="{{config.media.animation.initialRotation}}" data-dtype="Number"><span>°</span></div></div><div class="ap-field"><label>Rotation Speed</label><div class="ap-inline"><input name="media.animation.rotationSpeed" type="number" min="0.05" step="0.05" value="{{config.media.animation.rotationSpeed}}" data-dtype="Number"><span>s</span></div></div><div class="ap-field ap-check"><label>Reverse</label><input name="media.animation.reverse" type="checkbox" {{checked config.media.animation.reverse}}></div></div></div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="text">
+      <h2>Messages</h2><div class="ap-field ap-field-block"><label>Pause Messages</label><textarea name="text.messages" rows="8">{{config.text.messages}}</textarea></div><div class="ap-grid-2"><div class="ap-field"><label>Selection Mode</label><select name="text.selectionMode">{{selectOptions choices.textSelection selected=config.text.selectionMode}}</select></div><div class="ap-field"><label>Change Interval</label><div class="ap-inline"><input name="text.changeInterval" type="number" min="0" step="0.1" value="{{config.text.changeInterval}}" data-dtype="Number"><span>s</span></div></div><div class="ap-field ap-check"><label>Sync</label><input name="text.sync" type="checkbox" {{checked config.text.sync}}></div></div>
+      <h2>Element</h2><div class="ap-grid-2"><div class="ap-field"><label>X Offset</label><input name="text.x" type="number" value="{{config.text.x}}" data-dtype="Number"></div><div class="ap-field"><label>Y Offset</label><input name="text.y" type="number" value="{{config.text.y}}" data-dtype="Number"></div><div class="ap-field"><label>Color</label><div class="ap-color"><input name="text.color" value="{{config.text.color}}"><input type="color" data-color-pair="text.color"></div></div><div class="ap-field"><label>Alignment</label><select name="text.align">{{selectOptions choices.align selected=config.text.align}}</select></div><div class="ap-field"><label>Line Height</label><input name="text.lineHeight" type="number" min="0.1" step="0.05" value="{{config.text.lineHeight}}" data-dtype="Number"></div></div>
+      <h2>Font</h2>
+      <input type="hidden" name="text.font.family" value="{{config.text.font.family}}"><input type="hidden" name="text.font.source" value="{{config.text.font.source}}">
+      <div class="ap-font-picker"><button type="button" class="ap-font-current" style="font-family:'{{config.text.font.family}}',serif"><span>{{config.text.font.family}}</span><i class="fa-solid fa-chevron-down"></i></button><div class="ap-font-menu" hidden><input type="search" class="ap-font-search" placeholder="Search fonts"><div class="ap-font-group-label">Local Fonts</div>{{#each localFonts}}<button type="button" class="ap-font-option" data-font-family="{{this}}" data-font-source="local" style="font-family:'{{this}}',serif">{{this}} <span>Alternative Pause</span></button>{{/each}}<div class="ap-font-separator"></div><div class="ap-font-group-label">Online Fonts</div>{{#each onlineFonts}}<button type="button" class="ap-font-option" data-font-family="{{this}}" data-font-source="online" style="font-family:'{{this}}',serif">{{this}} <span>Alternative Pause</span></button>{{/each}}</div></div>
+      <div class="ap-grid-2"><div class="ap-field"><label>Size</label><div class="ap-inline"><input name="text.font.size" type="number" min="1" step="1" value="{{config.text.font.size}}" data-dtype="Number"><span>px</span></div></div><div class="ap-field ap-check"><label>Bold</label><input name="text.font.bold" type="checkbox" {{checked config.text.font.bold}}></div><div class="ap-field ap-check"><label>Italic</label><input name="text.font.italic" type="checkbox" {{checked config.text.font.italic}}></div></div>
+      <h2>Capitalization</h2><div class="ap-field"><label>Mode</label><select name="text.capitalization">{{selectOptions choices.capitalization selected=config.text.capitalization}}</select></div>
+      <h2>Effect</h2><div class="ap-field"><label>Effect</label><select name="text.effect.type">{{selectOptions choices.textEffect selected=config.text.effect.type}}</select></div>
+      <div data-show-field="text.effect.type" data-show-value="shadow"><div class="ap-grid-2"><div class="ap-field"><label>Color</label><div class="ap-color"><input name="text.effect.shadow.color" value="{{config.text.effect.shadow.color}}"><input type="color" data-color-pair="text.effect.shadow.color"></div></div><div class="ap-field"><label>Distance</label><div class="ap-inline"><input name="text.effect.shadow.distance" type="number" step="1" value="{{config.text.effect.shadow.distance}}" data-dtype="Number"><span>px</span></div></div><div class="ap-field"><label>Size</label><div class="ap-slider"><input type="range" min="-32" max="32" step="1" data-pair="text.effect.shadow.size"><input name="text.effect.shadow.size" type="number" min="-32" max="32" value="{{config.text.effect.shadow.size}}" data-dtype="Number"><span>px</span></div></div><div class="ap-field"><label>Direction</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.1" data-pair="text.effect.shadow.direction"><input name="text.effect.shadow.direction" type="number" min="0" max="1" step="0.1" value="{{config.text.effect.shadow.direction}}" data-dtype="Number"></div></div></div></div>
+      <div data-show-field="text.effect.type" data-show-value="outline"><div class="ap-grid-2"><div class="ap-field"><label>Color</label><div class="ap-color"><input name="text.effect.outline.color" value="{{config.text.effect.outline.color}}"><input type="color" data-color-pair="text.effect.outline.color"></div></div><div class="ap-field"><label>Size</label><div class="ap-slider"><input type="range" min="0" max="20" step="0.5" data-pair="text.effect.outline.size"><input name="text.effect.outline.size" type="number" min="0" max="20" step="0.5" value="{{config.text.effect.outline.size}}" data-dtype="Number"><span>px</span></div></div><div class="ap-field"><label>Direction</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.1" data-pair="text.effect.outline.direction"><input name="text.effect.outline.direction" type="number" min="0" max="1" step="0.1" value="{{config.text.effect.outline.direction}}" data-dtype="Number"></div></div></div></div>
+    </section>
+
+    <section class="ap-tab-panel" data-tab-panel="textBackground">
+      <h2>Text Background</h2><div class="ap-field ap-check"><label>Enabled</label><input name="textBackground.enabled" type="checkbox" {{checked config.textBackground.enabled}}></div><div class="ap-field"><label>Width Mode</label><select name="textBackground.widthMode">{{selectOptions choices.widthMode selected=config.textBackground.widthMode}}</select></div>
+      <div data-show-field="textBackground.widthMode" data-show-value="manual"><div class="ap-field"><label>Width</label><div class="ap-inline"><input name="textBackground.width" type="number" min="1" step="1" value="{{config.textBackground.width}}" data-dtype="Number"><span>px</span></div></div></div>
+      <div data-show-field="textBackground.widthMode" data-show-value="auto">
+        <h2>Auto Width Calibration</h2>
+        <p class="hint">Move both anchors symmetrically. In Auto mode these points are kept under the left and right edges of the rendered text.</p>
+        <div class="ap-label-preview" aria-label="Text background anchor calibration preview">
+          <div class="ap-label-preview-brush">
+            <div class="ap-preview-brush-full"></div>
+            <div class="ap-preview-anchor ap-preview-anchor-left"></div>
+            <div class="ap-preview-anchor ap-preview-anchor-right"></div>
+          </div>
+        </div>
+        <div class="ap-field"><label>Set Anchors</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.auto.anchors"><input name="textBackground.auto.anchors" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.auto.anchors}}" data-dtype="Number"></div></div>
+      </div>
+      <h2>Text Background 2</h2>
+      <div class="ap-field ap-check"><label>Enabled</label><input name="textBackground.background2.enabled" type="checkbox" {{checked config.textBackground.background2.enabled}}></div>
+      <div data-show-field="textBackground.background2.enabled" data-show-value="true">
+        <div class="ap-grid-2">
+          <div class="ap-field"><label>Height</label><div class="ap-inline"><input name="textBackground.background2.height" type="number" min="1" step="1" value="{{config.textBackground.background2.height}}" data-dtype="Number"><span>px</span></div></div>
+          <div class="ap-field"><label>Width</label><div class="ap-slider"><input type="range" min="-1" max="1" step="0.05" data-pair="textBackground.background2.width"><input name="textBackground.background2.width" type="number" min="-1" max="1" step="0.05" value="{{config.textBackground.background2.width}}" data-dtype="Number"></div></div>
+          <div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="textBackground.background2.opacity"><input name="textBackground.background2.opacity" type="number" min="0" max="100" step="1" value="{{config.textBackground.background2.opacity}}" data-dtype="Number"><span>%</span></div></div>
+          <div class="ap-field"><label>Color</label><div class="ap-color"><input name="textBackground.background2.color" value="{{config.textBackground.background2.color}}"><input type="color" data-color-pair="textBackground.background2.color"></div></div>
+        </div>
+        <h2>Mask</h2>
+        <div class="ap-grid-2">
+          <div class="ap-field"><label>X Offset</label><input name="textBackground.background2.mask.x" type="number" value="{{config.textBackground.background2.mask.x}}" data-dtype="Number"></div>
+          <div class="ap-field"><label>Y Offset</label><input name="textBackground.background2.mask.y" type="number" value="{{config.textBackground.background2.mask.y}}" data-dtype="Number"></div>
+          <div class="ap-field"><label>Width</label><div class="ap-slider"><input type="range" min="-1" max="1" step="0.05" data-pair="textBackground.background2.mask.width"><input name="textBackground.background2.mask.width" type="number" min="-1" max="1" step="0.05" value="{{config.textBackground.background2.mask.width}}" data-dtype="Number"></div></div>
+          <div class="ap-field"><label>Height</label><input name="textBackground.background2.mask.height" type="number" min="1" value="{{config.textBackground.background2.mask.height}}" data-dtype="Number"></div>
+        </div>
+        <div class="ap-field"><label>Corner Smoothing</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.background2.mask.cornerSmoothing"><input name="textBackground.background2.mask.cornerSmoothing" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.background2.mask.cornerSmoothing}}" data-dtype="Number"></div></div>
+        <div class="ap-field"><label>Gradient Depth</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.background2.mask.gradientDepth"><input name="textBackground.background2.mask.gradientDepth" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.background2.mask.gradientDepth}}" data-dtype="Number"></div></div>
+        <div class="ap-field"><label>Gradient Strength</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.background2.mask.gradientStrength"><input name="textBackground.background2.mask.gradientStrength" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.background2.mask.gradientStrength}}" data-dtype="Number"></div></div>
+      </div>
+      <h2>Element</h2><div class="ap-grid-2"><div class="ap-field"><label>X Offset</label><input name="textBackground.x" type="number" value="{{config.textBackground.x}}" data-dtype="Number"></div><div class="ap-field"><label>Y Offset</label><input name="textBackground.y" type="number" value="{{config.textBackground.y}}" data-dtype="Number"></div><div class="ap-field"><label>Height</label><input name="textBackground.height" type="number" min="1" value="{{config.textBackground.height}}" data-dtype="Number"></div><div class="ap-field"><label>Opacity</label><div class="ap-slider"><input type="range" min="0" max="100" step="1" data-pair="textBackground.opacity"><input name="textBackground.opacity" type="number" min="0" max="100" value="{{config.textBackground.opacity}}" data-dtype="Number"><span>%</span></div></div><div class="ap-field"><label>Color</label><div class="ap-color"><input name="textBackground.color" value="{{config.textBackground.color}}"><input type="color" data-color-pair="textBackground.color"></div></div></div>
+      <h2>Mask</h2>
+<div class="ap-grid-2">
+  <div class="ap-field"><label>X Offset</label><input name="textBackground.mask.x" type="number" value="{{config.textBackground.mask.x}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Y Offset</label><input name="textBackground.mask.y" type="number" value="{{config.textBackground.mask.y}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Width</label><input name="textBackground.mask.width" type="number" min="1" value="{{config.textBackground.mask.width}}" data-dtype="Number"></div>
+  <div class="ap-field"><label>Height</label><input name="textBackground.mask.height" type="number" min="1" value="{{config.textBackground.mask.height}}" data-dtype="Number"></div>
+</div>
+<div class="ap-field"><label>Corner Smoothing</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.mask.cornerSmoothing"><input name="textBackground.mask.cornerSmoothing" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.mask.cornerSmoothing}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Depth</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.mask.gradientDepth"><input name="textBackground.mask.gradientDepth" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.mask.gradientDepth}}" data-dtype="Number"></div></div>
+<div class="ap-field"><label>Gradient Strength</label><div class="ap-slider"><input type="range" min="0" max="1" step="0.01" data-pair="textBackground.mask.gradientStrength"><input name="textBackground.mask.gradientStrength" type="number" min="0" max="1" step="0.01" value="{{config.textBackground.mask.gradientStrength}}" data-dtype="Number"></div></div>
+
+    </section>
+  </div>
+
+  <footer class="ap-config-footer"><button type="button" data-config-action="apply"><i class="fa-solid fa-check"></i> Apply</button><button type="button" data-config-action="save-close"><i class="fa-solid fa-floppy-disk"></i> Apply & Close</button></footer>
+</div>

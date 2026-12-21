@@ -1,0 +1,491 @@
+/* Runtime composition ------------------------------------------------------ */
+/* The module owns pause rendering completely. Hide Foundry's native pause HUD
+   from the first stylesheet paint so it cannot flash before JS hooks run. */
+#pause,
+#pause.alternative-pause-native-hidden {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.alternative-pause-runtime-layer,
+.alternative-pause-transition-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  transform: none !important;
+  translate: none !important;
+  isolation: isolate;
+}
+
+.alternative-pause-runtime-root.alternative-pause-v2-root,
+.alternative-pause-transition-root.alternative-pause-v2-root {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+.alternative-pause-v2-root .ap-anchor {
+  position: absolute;
+  left: 50vw;
+  top: 50vh;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+.alternative-pause-v2-root .ap-motion {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+  transform: scale(1);
+  opacity: 1;
+}
+
+.alternative-pause-v2-root .ap-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform: scale(1);
+  overflow: visible;
+}
+
+.alternative-pause-v2-root .ap-composition {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+.alternative-pause-v2-root .ap-element {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.alternative-pause-v2-root .ap-background { z-index: 0; overflow: hidden; }
+.alternative-pause-v2-root .ap-pause-label { z-index: 1; overflow: visible; }
+.alternative-pause-v2-root .ap-background-image { z-index: 2; overflow: hidden; }
+.alternative-pause-v2-root .ap-text-background-2 { z-index: 3; overflow: hidden; }
+.alternative-pause-v2-root .ap-media { z-index: 4; overflow: visible; }
+.alternative-pause-v2-root .ap-text-background { z-index: 5; overflow: hidden; }
+.alternative-pause-v2-root .ap-text { z-index: 6; width: max-content; max-width: 92vw; white-space: pre-wrap; display: grid; }
+.alternative-pause-v2-root [hidden] { display: none !important; }
+
+
+.alternative-pause-v2-root .ap-pause-label-animatable,
+.alternative-pause-v2-root .ap-pause-label-surface,
+.alternative-pause-v2-root .ap-pause-label-rail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.alternative-pause-v2-root .ap-pause-label-animatable {
+  height: 100%;
+  transform-origin: center center;
+}
+
+.alternative-pause-v2-root .ap-pause-label-surface {
+  height: 100%;
+}
+
+.alternative-pause-v2-root .ap-pause-label-rail {
+  height: var(--ap-pause-label-rail-thickness, 4px);
+  inset: auto 0 auto 0;
+}
+
+.alternative-pause-v2-root .ap-pause-label-rail-top { top: 0; }
+.alternative-pause-v2-root .ap-pause-label-rail-bottom { bottom: 0; }
+
+.ap-background-image-stack,
+.ap-background-image-content,
+.ap-media-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ap-background-image-content {
+  /* Background Image is fitted by CANVAS HEIGHT at Scale = 1.
+     The image keeps its intrinsic aspect ratio and may overflow horizontally;
+     the canvas itself remains unchanged and clips the result. */
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -50%);
+  object-fit: fill;
+  object-position: center;
+  border: 0;
+  box-shadow: none;
+  user-select: none;
+}
+
+.ap-media-content {
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+
+/* Main Media derived shadow ------------------------------------------------ */
+/* The shadow lives inside the already-masked `.ap-media` host. The existing
+   Main Media mask therefore fades the media and shadow together. No mask is
+   duplicated here. The projection origin is the configured normalized ground
+   line; positive rotateX sends the upper silhouette away from the viewer and
+   perspective naturally converges it toward the frame centre. */
+.alternative-pause-v2-root .ap-media-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--ap-media-shadow-opacity, 0.32);
+  filter: blur(var(--ap-media-shadow-blur, 4px));
+  transform-origin: 50% var(--ap-media-shadow-ground-y, 93.5%);
+  transform: perspective(var(--ap-media-shadow-perspective, 700px))
+             rotateX(var(--ap-media-shadow-pitch, 67deg))
+             scaleY(var(--ap-media-shadow-length-scale, 1.535));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.10) 28%,
+    rgba(0, 0, 0, 0.38) 48%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.94) 84%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.10) 28%,
+    rgba(0, 0, 0, 0.38) 48%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.94) 84%,
+    #000 100%
+  );
+}
+
+.alternative-pause-v2-root .ap-media-shadow-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  filter: brightness(0) saturate(100%);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.alternative-pause-v2-root .ap-media-content {
+  z-index: 1;
+}
+
+.ap-text-main,
+.ap-text-effect {
+  display: block;
+  white-space: pre-wrap;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: stretch;
+}
+
+.ap-text-main { position: relative; z-index: 2; }
+.ap-text-effect {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.ap-brush-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ap-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ap-shine-color) 20%, transparent), var(--ap-shine-color), color-mix(in srgb, var(--ap-shine-color) 20%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* Configuration application ---------------------------------------------- */
+#alternative-pause-config .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+#alternative-pause-config .alternative-pause-config {
+  height: 100%;
+}
+
+.ap-config-layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.ap-config-tabs {
+  grid-row: 1 / span 2;
+  padding: 10px;
+  border-right: 1px solid var(--color-border-light-2, #555);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+.ap-config-tabs button {
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 38px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.ap-config-tabs button.active {
+  background: var(--color-bg-option, rgba(255,255,255,.08));
+  border-color: var(--color-border-highlight, #888);
+}
+
+.ap-config-panels {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 18px 22px;
+}
+.ap-tab-panel { display: none; }
+.ap-tab-panel.active { display: block; }
+.ap-tab-panel h2 {
+  margin: 18px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-border-light-2, #555);
+  font-size: 1.1rem;
+}
+.ap-tab-panel h2:first-child { margin-top: 0; }
+.ap-tab-panel .hint { opacity: .72; margin: 0 0 12px; }
+
+.ap-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.ap-field {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(150px, 1.2fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  margin: 5px 0;
+}
+.ap-field-block { grid-template-columns: 1fr; }
+.ap-field-block textarea { width: 100%; resize: vertical; min-height: 130px; }
+.ap-field > label { font-weight: 500; }
+.ap-check { grid-template-columns: minmax(180px, 1fr) auto; }
+.ap-check input { justify-self: end; }
+
+.ap-slider,
+.ap-inline,
+.ap-color,
+.ap-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ap-slider input[type=range] { flex: 1 1 auto; min-width: 90px; }
+.ap-slider input[type=number] { flex: 0 0 78px; width: 78px; }
+.ap-inline input { flex: 1 1 auto; }
+.ap-color input:first-child { flex: 1 1 auto; min-width: 0; }
+.ap-color input[type=color] { flex: 0 0 40px; width: 40px; padding: 2px; }
+.ap-source input { flex: 1 1 auto; min-width: 0; }
+.ap-source button { flex: 0 0 36px; width: 36px; }
+
+.ap-config-footer {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--color-border-light-2, #555);
+  background: var(--color-bg, rgba(0,0,0,.12));
+}
+
+.ap-font-picker { position: relative; margin: 6px 0 12px; }
+.ap-font-current {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+}
+.ap-font-menu {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 3px);
+  max-height: 360px;
+  padding: 7px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-light-2, #555);
+  border-radius: 4px;
+  background: var(--color-bg, #222);
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+.ap-font-search { width: 100%; margin-bottom: 6px; }
+.ap-font-group-label { padding: 5px 7px; opacity: .65; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.ap-font-separator { border-top: 1px solid var(--color-border-light-2, #555); margin: 7px 0; }
+.ap-font-option {
+  width: 100%;
+  min-height: 37px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.ap-font-option:hover { background: rgba(255,255,255,.08); }
+.ap-font-option span { opacity: .8; font-size: 1.05rem; }
+
+.ap-label-preview {
+  position: relative;
+  min-height: 180px;
+  margin: 8px 0 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-light-2, #555);
+  border-radius: 5px;
+  background: repeating-linear-gradient(45deg, rgba(127,127,127,.08) 0 12px, rgba(127,127,127,.03) 12px 24px);
+}
+.ap-label-preview-brush {
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: min(84%, 560px);
+  aspect-ratio: 2018 / 188;
+  height: auto;
+  color: #fff;
+}
+.ap-preview-brush-full {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask-image: url("../assets/text-label-brush-full.svg");
+  mask-image: url("../assets/text-label-brush-full.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.ap-preview-anchor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.65);
+  z-index: 4;
+  pointer-events: none;
+}
+.ap-preview-anchor-left { left: 17.5%; }
+.ap-preview-anchor-right { right: 17.5%; }
+
+@media (max-width: 760px) {
+  .ap-config-layout { grid-template-columns: 135px 1fr; }
+  .ap-grid-2 { grid-template-columns: 1fr; }
+  .ap-field { grid-template-columns: 1fr; gap: 4px; }
+  .ap-check { grid-template-columns: 1fr auto; }
+}
+
+.ap-background-image-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+.ap-background-image-panzoom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+.ap-background-image-frame .ap-background-image-content { z-index: 0; }
+.ap-background-image-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  mix-blend-mode: color;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  /* Match the image's fit-by-height geometry rather than cover geometry. */
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}

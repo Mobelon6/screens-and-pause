@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "moduleId": "global-scene-transitions",
+  "moduleVersion": "0.2.24",
+  "profile": "default",
+  "createdAt": "2026-09-24T19:56:21.400Z",
+  "settings": {
+    "enabled": true,
+    "overwrite": true,
+    "transitionType": "custom:fade-through-black",
+    "outTransition": "fade",
+    "fadeOutDuration": 1,
+    "inTransition": "fade",
+    "fadeInDuration": 1,
+    "playOnSwitch": "players",
+    "playOnActivate": "all",
+    "hideUi": "players",
+    "transferBackground": false,
+    "transferText": true,
+    "transferTextBackground": true,
+    "transferMainMedia": true,
+    "transferBackgroundImage": true,
+    "syncAlternativePauseAnimations": false,
+    "pauseCompositionAnimation": "fade",
+    "pauseCompositionDuration": 0.5,
+    "unpauseCompositionAnimation": "fade",
+    "unpauseCompositionDuration": 0.5
+  }
+}

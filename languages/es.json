@@ -1,0 +1,181 @@
+{
+  "pauseText": {
+    "image": {
+      "source": {
+        "name": "Ruta del archivo de imagen de pausa:",
+        "hint": "Escribe None para no usar imagen."
+      },
+      "opacity": {
+        "name": "Opacidad de la imagen (%):",
+        "hint": "Valor entre 0 y 100, menor significa más translúcido. Por defecto: 50%"
+      },
+      "width": {
+        "name": "Ancho de la imagen:",
+        "hint": "Ancho del ícono en píxeles. Por defecto: 100px"
+      },
+      "height": {
+        "name": "Alto de la imagen:",
+        "hint": "Altura del ícono en píxeles. Por defecto: 100px"
+      },
+      "initRotation": {
+        "name": "Rotación de la imagen:",
+        "hint": "Establece la rotación inicial de la imagen. Se puede usar para rotarla si la animación de rotación está desactivada. Por defecto: 0"
+      },
+      "speed": {
+        "name": "Velocidad:",
+        "hint": "Segundos por rotación, 0 es sin rotación. Por defecto: 5"
+      },
+      "reverse": {
+        "name": "Reversa:",
+        "hint": "Invierte la rotación."
+      },
+      "verticalPos": {
+        "name": "Posición vertical:",
+        "hint": "Posición vertical del elemento de pausa en la pantalla. 0 es arriba del todo, 100 es abajo del todo. Por defecto: 50"
+      },
+      "horizontalPos": {
+        "name": "Posición horizontal:",
+        "hint": "Posición horizontal del elemento de pausa en la pantalla. 0 es totalmente a la izquierda, 100 totalmente a la derecha. Funciona mejor con fondo degradado desactivado. Por defecto: 50"
+      },
+      "customBackground": {
+        "name": "Fondo personalizado",
+        "hint": "Si está desactivado, Foundry conserva el fondo predeterminado de la barra de pausa. Actívalo para usar los controles siguientes."
+      },
+      "backgroundColor": {
+        "name": "Color de fondo",
+        "hint": "Color del fondo de pausa personalizado. Predeterminado: #0b0a13"
+      },
+      "primaryOpacity": {
+        "name": "Opacidad primaria",
+        "hint": "Opacidad del área central. 0 es transparente y 100 totalmente opaco. Predeterminado: 50"
+      },
+      "secondaryOpacity": {
+        "name": "Opacidad secundaria",
+        "hint": "Opacidad de las áreas exteriores. Usa 0 para bordes totalmente transparentes. Predeterminado: 0"
+      },
+      "primaryWidth": {
+        "name": "Anchura primaria",
+        "hint": "Anchura del área central con opacidad primaria, como porcentaje del ancho de pantalla. Predeterminado: 50"
+      },
+      "secondaryWidth": {
+        "name": "Anchura secundaria",
+        "hint": "Anchura base de cada área exterior con opacidad secundaria. Usa 0 para aplicar la opacidad primaria a toda la barra. Predeterminado: 15"
+      },
+      "secondarySpeed": {
+        "name": "Velocidad secundaria",
+        "hint": "Controla la rapidez de la transición entre la opacidad primaria y secundaria. 0 = transición más amplia; 100 = más abrupta. Predeterminado: 50"
+      }
+    },
+    "text": {
+      "messages": {
+        "name": "Mensajes de pausa:",
+        "hint": "¡Después de guardar los ajustes, vuelve a poner el juego en pausa para ver tus cambios!",
+        "label": "Mensajes de pausa",
+        "submenuTitle": "Mensajes de pausa",
+        "saveButton": "Guardar",
+        "messageHint": "¡Puedes usar \\n para insertar saltos de línea en tus mensajes!"
+      },
+      "textSync": {
+        "name": "Habilitar sincronización:",
+        "hint": "Habilita o deshabilita la sincronización del texto de pausa entre los jugadores. Por defecto: false"
+      },
+      "textSelectionMode": {
+        "name": "Modo de selección de texto:",
+        "hint": "Elige cómo se seleccionan los mensajes de pausa.\n\"En orden\" muestra los mensajes de forma secuencial y recuerda la última posición hasta que se recarga la sesión.\n\"Aleatorio\" utiliza aleatoriedad real.\n\"Aleatorio (menos repetición)\" usa un algoritmo inspirado en Tetris The Grand Master para reducir los mensajes repetidos recientemente. Por defecto: Aleatorio",
+        "choices": {
+          "ordered": "En orden",
+          "random": "Aleatorio",
+          "perceivedRandom": "Aleatorio (menos repetición)"
+        }
+      },
+      "changeInterval": {
+        "name": "Intervalo de cambio de texto:",
+        "hint": "Segundos hasta que se muestre el siguiente texto aleatorio. Valores 0 o negativos desactivan esta función. Por defecto: 15s"
+      },
+      "textWidth": {
+        "name": "Cambiar ancho del texto:",
+        "hint": "Cambia el ancho del texto en proporción al ancho de la ventana. Por defecto: 90%"
+      },
+      "fontFamily": {
+        "name": "Fuente:",
+        "hint": "Nombre de la fuente a utilizar. Funciona bien con el módulo 'Custom Fonts' y Google Fonts. Asegúrate de que el nombre esté bien escrito. Fuente predeterminada de Foundry: Amiri"
+      },
+      "useGoogleFont": {
+        "name": "Fuente de Google:",
+        "hint": "Marca esta opción si la fuente proviene de Google Fonts, de lo contrario no funcionará. Por defecto: false"
+      },
+      "fontColor": {
+        "name": "Color de fuente:",
+        "hint": "Código hexadecimal del color de la fuente. Por defecto: #ada7b8"
+      },
+      "fontSize": {
+        "name": "Tamaño de fuente (em):",
+        "hint": "Tamaño de la fuente en em. Por defecto: 2em"
+      },
+      "fontBold": {
+        "name": "Negrita:",
+        "hint": "Aplica negrita a la fuente. Algunas fuentes no lo admiten. Por defecto: true"
+      },
+      "fontItalic": {
+        "name": "Cursiva:",
+        "hint": "Aplica cursiva a la fuente. Algunas fuentes no lo admiten. Por defecto: false"
+      },
+      "fontSmallCaps": {
+        "name": "Versalitas:",
+        "hint": "Activa la variante 'small-caps'. Las minúsculas se convierten en mayúsculas pequeñas. Por defecto: false"
+      },
+      "lineHeight": {
+        "name": "Altura de línea (rem):",
+        "hint": "Altura de las líneas de texto en rem. Lo mejor para texto en varias líneas es 2. Por defecto: 1rem"
+      },
+      "lineOffset": {
+        "name": "Desplazamiento vertical de línea (px):",
+        "hint": "Desplazamiento del mensaje en relación con la imagen. Valores negativos lo suben, positivos lo bajan. Funciona mejor sin fondo. Por defecto: 0px"
+      },
+      "textShadow": {
+        "name": "Habilitar sombra:",
+        "hint": "Cuando está habilitado, se muestra una sombra debajo del texto."
+      },
+      "textAlign": {
+        "name": "Alinear texto multilineal:",
+        "hint": "Alinea el texto multilineal dentro de su caja de visualización. Por defecto: Centro",
+        "choices": {
+          "center": "Centro",
+          "left": "Izquierda",
+          "right": "Derecha"
+        }
+      },
+      "fontCaps": {
+        "name": "Opciones de texto:",
+        "hint": "Define diversas opciones para transformar el texto. Por defecto: Mayúsculas",
+        "choices": {
+          "none": "Ninguna",
+          "capitalize": "Primera letra en mayúscula",
+          "uppercase": "Todas en mayúsculas"
+        }
+      }
+    },
+    "animation": {
+      "animationType": {
+        "name": "Tipo de animación:",
+        "hint": "El efecto seleccionado anima únicamente la franja principal de fondo de la pausa. Su tiempo se sincroniza con el ciclo de vida de cada imagen de la carpeta de fondo.",
+        "choices": {
+          "none": "Ninguna",
+          "pulse": "Pulso",
+          "rainbow": "Arcoíris",
+          "breath": "Respiración",
+          "glow": "Brillo",
+          "shine": "Destello"
+        }
+      },
+      "animationDuration": {
+        "name": "Duración de la animación:",
+        "hint": "Define la duración de la animación en segundos. Por defecto: 3s"
+      },
+      "animationColor": {
+        "name": "Color de la animación:",
+        "hint": "En algunas animaciones se puede cambiar el color. Por defecto: #ffffff"
+      }
+    }
+  }
+}
