@@ -1,5 +1,15 @@
 # screens&pause
 
+## Установка и обновления
+
+В меню настройки Foundry откройте установку дополнительных модулей и вставьте в поле **Manifest URL** следующий адрес.
+
+```text
+https://github.com/Mobelon6/screens-and-pause/releases/latest/download/module.json
+```
+
+После первой установки по этой ссылке проверяйте обновления через менеджер модулей Foundry. Для ручной установки распакуйте [ZIP версии 0.1.2](https://github.com/Mobelon6/screens-and-pause/releases/download/v0.1.2/screens-and-pause.zip) в `Data/modules/screens-and-pause/`. Файл `module.json` должен лежать непосредственно в этой папке.
+
 Отдельный модуль для Foundry VTT 14 с двумя подсистемами: оформлением паузы (на основе Alternative Pause 0.3.14) и переходами между сценами (на основе Global Scene Transitions 0.2.24). Технический ID и имя папки — `screens-and-pause`; название в интерфейсе — `screens&pause`.
 
 ## Версия 0.1.2
